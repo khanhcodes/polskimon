@@ -12,7 +12,7 @@ export function speak(text: string): boolean {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "pl-PL";
-    u.rate = 0.85;
+    u.rate = 0.88; // khớp artifact
     const voices = window.speechSynthesis.getVoices();
     const pl = voices.find((v) => v.lang?.toLowerCase().startsWith("pl"));
     if (pl) u.voice = pl;
