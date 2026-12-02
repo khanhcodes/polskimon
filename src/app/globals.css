@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f7f5f0;
+  --ink: #202522;
+  --charcoal: #525650;
+  --line: #e7e4dc;
+  --red: #c8463b;
+  --sage: #a5b49d;
+  --butter: #e8ddae;
+  --forest: #263b32;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #c8463b;
+  color: #fff;
+}
+
+/* Tiêu đề tiếng Việt: Be Vietnam Pro Bold, line-height thoáng để dấu chồng không dính */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+/* Từ tiếng Ba Lan nổi bật: Lora serif, nét dày, tương phản thấp, dễ đọc */
+.font-polish {
+  font-family: Lora, Georgia, serif;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Lật thẻ 3D */
+.flip-scene {
+  perspective: 1200px;
+}
+.flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner,
+  .fade-up {
+    transition: none;
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
