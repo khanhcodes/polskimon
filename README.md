@@ -55,9 +55,10 @@ src/
     Dashboard.tsx  # tổng quan editorial, tiếp tục học, gợi ý, hoạt động 7 ngày
     LessonView.tsx # từ vựng + flashcard (2 lựa chọn) + quiz 10 câu
     Pronunciation.tsx
-    WarsawHero.tsx # minh họa SVG phố cổ Warsaw
+    WarsawHero.tsx # ảnh raster phố cổ Warsaw (public/warsaw-banner.png)
 public/
   polskimon-logo.webp
+  warsaw-banner.png  # ảnh Warsaw cắt từ ảnh người dùng gửi (1202×420)
 ```
 
 ## Quy tắc thiết kế (đã khóa — đừng đổi bừa)
@@ -71,13 +72,15 @@ public/
   Playfair Display cho tiếng Việt (không có subset Vietnamese / nét mảnh khó
   đọc — đã gỡ ngày 2026-12-02).
 - Layout desktop: sidebar trái, nội dung tối đa 1152px. Mobile: bottom nav.
+- Bo góc thẻ/nút: **10px** (`--radius`), không dùng rounded-2xl. Dark theme theo
+  `prefers-color-scheme` (nền tối `#191d1a`) qua biến trong `globals.css`.
 - Flashcard chỉ 2 lựa chọn: **Đã thuộc / Chưa thuộc**. Đừng thêm lại 4 mức.
 - Câu chào dashboard: **“Hôm nay học tiếp nhé”** (không dùng “Sẵn sàng cho
   buổi học hôm nay”).
 - Logo: bấm vào logo/tên **PolskiMon.** luôn về landing page. Mở app mặc định
   là landing.
 - Quiz: 10 câu/bài, đạt **60%** mới qua bài (+50 XP) và mở khóa bài tiếp theo.
-  Câu đúng +10 XP, flashcard Đã thuộc +2 XP, 100 XP = 1 cấp.
+  Câu đúng +10 XP, flashcard Đã thuộc +2 XP, 200 XP = 1 cấp.
 
 ## Nội dung 3 bài
 

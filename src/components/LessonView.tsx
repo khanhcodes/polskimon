@@ -192,7 +192,7 @@ export default function LessonView({
               return (
                 <article
                   key={w.id}
-                  className="rounded-2xl border border-line bg-white px-5 py-4"
+                  className="rounded-[10px] border border-line bg-white px-5 py-4"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -227,13 +227,13 @@ export default function LessonView({
             })}
           </div>
           <aside className="space-y-4">
-            <div className="rounded-2xl border border-line bg-white p-5">
+            <div className="rounded-[10px] border border-line bg-white p-5">
               <h3 className="text-[16px]">Mục tiêu bài học</h3>
               <p className="mt-2 text-[14px] leading-relaxed text-charcoal">
                 {lesson.objective}
               </p>
             </div>
-            <div className="rounded-2xl border border-line bg-white p-5">
+            <div className="rounded-[10px] border border-line bg-white p-5">
               <h3 className="text-[16px]">Ghi chú ngữ pháp</h3>
               <p className="mt-2 text-[14px] leading-relaxed text-charcoal">
                 {lesson.grammar}
@@ -246,13 +246,13 @@ export default function LessonView({
                 setFlashDone(false);
                 setMode("flash");
               }}
-              className="w-full rounded-xl bg-ink px-4 py-3 font-bold text-white"
+              className="w-full rounded-[10px] bg-ink px-4 py-3 font-bold text-white"
             >
               Ôn thẻ ngay
             </button>
             <button
               onClick={startQuiz}
-              className="w-full rounded-xl bg-polred px-4 py-3 font-bold text-white"
+              className="w-full rounded-[10px] bg-polred px-4 py-3 font-bold text-white"
             >
               Làm kiểm tra (10 câu)
             </button>
@@ -264,7 +264,7 @@ export default function LessonView({
       {mode === "flash" && (
         <div className="mt-6 mx-auto max-w-xl">
           {flashDone ? (
-            <div className="rounded-2xl border border-line bg-white p-8 text-center">
+            <div className="rounded-[10px] border border-line bg-white p-8 text-center">
               <p className="font-polish text-3xl">Hết thẻ rồi!</p>
               <p className="mt-2 text-charcoal">
                 Bạn đã ôn hết {flashQueue.length} thẻ bài này. Từ chưa thuộc sẽ quay lại
@@ -276,13 +276,13 @@ export default function LessonView({
                     setFlashIdx(0);
                     setFlashDone(false);
                   }}
-                  className="flex items-center gap-1 rounded-xl border border-line px-4 py-2.5 font-bold"
+                  className="flex items-center gap-1 rounded-[10px] border border-line px-4 py-2.5 font-bold"
                 >
                   <RotateCcw size={15} /> Ôn lại
                 </button>
                 <button
                   onClick={startQuiz}
-                  className="rounded-xl bg-polred px-4 py-2.5 font-bold text-white"
+                  className="rounded-[10px] bg-polred px-4 py-2.5 font-bold text-white"
                 >
                   Làm kiểm tra
                 </button>
@@ -300,7 +300,7 @@ export default function LessonView({
                   onClick={() => setFlipped((f) => !f)}
                 >
                   <div className={`flip-inner relative h-64 w-full ${flipped ? "flipped" : ""}`}>
-                    <div className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-line bg-white p-6 text-center">
+                    <div className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-[10px] border border-line bg-white p-6 text-center">
                       <p className="font-polish text-4xl">{current.pl}</p>
                       <p className="mt-3 font-mono text-[13px] text-charcoal">
                         Đọc: {current.pron}
@@ -309,7 +309,7 @@ export default function LessonView({
                         Bấm vào thẻ để lật xem nghĩa
                       </p>
                     </div>
-                    <div className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-forest p-6 text-center text-white">
+                    <div className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center rounded-[10px] bg-forest p-6 text-center text-white">
                       <p className="text-2xl font-bold">{current.vi}</p>
                       <p className="font-polish mt-2 text-[16px] italic text-butter">
                         {current.ex}
@@ -329,13 +329,13 @@ export default function LessonView({
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <button
                     onClick={() => flashAnswer(false)}
-                    className="flex items-center justify-center gap-2 rounded-xl border-2 border-line bg-white px-4 py-3.5 font-bold transition hover:border-polred hover:text-polred"
+                    className="flex items-center justify-center gap-2 rounded-[10px] border-2 border-line bg-white px-4 py-3.5 font-bold transition hover:border-polred hover:text-polred"
                   >
                     <X size={18} /> Chưa thuộc
                   </button>
                   <button
                     onClick={() => flashAnswer(true)}
-                    className="flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3.5 font-bold text-white transition hover:opacity-90"
+                    className="flex items-center justify-center gap-2 rounded-[10px] bg-forest px-4 py-3.5 font-bold text-white transition hover:opacity-90"
                   >
                     <Check size={18} /> Đã thuộc · +2 XP
                   </button>
@@ -350,7 +350,7 @@ export default function LessonView({
       {mode === "quiz" && (
         <div className="mt-6 mx-auto max-w-2xl">
           {!quiz ? (
-            <div className="rounded-2xl border border-line bg-white p-8 text-center">
+            <div className="rounded-[10px] border border-line bg-white p-8 text-center">
               <p className="font-polish text-3xl">Kiểm tra Bài {lesson.id}</p>
               <p className="mx-auto mt-2 max-w-md text-charcoal">
                 10 câu: Ba Lan → Việt, Việt → Ba Lan và nghe chọn nghĩa. Đạt{" "}
@@ -358,13 +358,13 @@ export default function LessonView({
               </p>
               <button
                 onClick={startQuiz}
-                className="mt-5 rounded-xl bg-polred px-6 py-3 font-bold text-white"
+                className="mt-5 rounded-[10px] bg-polred px-6 py-3 font-bold text-white"
               >
                 Bắt đầu làm bài
               </button>
             </div>
           ) : quizFinished ? (
-            <div className="rounded-2xl border border-line bg-white p-8 text-center">
+            <div className="rounded-[10px] border border-line bg-white p-8 text-center">
               <p className="font-polish text-4xl">
                 {Math.round((correctCount / quiz.length) * 100)}%
               </p>
@@ -377,20 +377,20 @@ export default function LessonView({
               <div className="mt-5 flex justify-center gap-2">
                 <button
                   onClick={onBack}
-                  className="rounded-xl border border-line px-4 py-2.5 font-bold"
+                  className="rounded-[10px] border border-line px-4 py-2.5 font-bold"
                 >
                   Về tổng quan
                 </button>
                 <button
                   onClick={startQuiz}
-                  className="flex items-center gap-1 rounded-xl bg-ink px-4 py-2.5 font-bold text-white"
+                  className="flex items-center gap-1 rounded-[10px] bg-ink px-4 py-2.5 font-bold text-white"
                 >
                   <RotateCcw size={15} /> Làm lại
                 </button>
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
+            <div className="rounded-[10px] border border-line bg-white p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <p className="font-mono text-[13px] font-bold text-charcoal">
                   Câu {qi + 1}/10 · Đúng {correctCount}
@@ -407,7 +407,7 @@ export default function LessonView({
                 <div className="mt-4 flex items-center gap-3">
                   <button
                     onClick={() => speak(quiz[qi].promptPl!)}
-                    className="flex items-center gap-2 rounded-xl bg-forest px-4 py-3 font-bold text-white"
+                    className="flex items-center gap-2 rounded-[10px] bg-forest px-4 py-3 font-bold text-white"
                   >
                     <Volume2 size={18} /> Nghe từ này
                   </button>
@@ -425,7 +425,7 @@ export default function LessonView({
                       key={opt}
                       onClick={() => answerQuiz(i)}
                       disabled={picked !== null}
-                      className={`rounded-xl border px-4 py-3 text-left text-[15px] transition ${
+                      className={`rounded-[10px] border px-4 py-3 text-left text-[15px] transition ${
                         picked === null
                           ? "border-line hover:border-polred"
                           : isAnswer
@@ -451,7 +451,7 @@ export default function LessonView({
               {picked !== null && (
                 <button
                   onClick={nextQuiz}
-                  className="mt-5 w-full rounded-xl bg-ink px-4 py-3 font-bold text-white"
+                  className="mt-5 w-full rounded-[10px] bg-ink px-4 py-3 font-bold text-white"
                 >
                   {qi + 1 >= quiz.length ? "Xem kết quả" : "Câu tiếp theo"}
                 </button>

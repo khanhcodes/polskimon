@@ -20,7 +20,7 @@ export function BrandMark({
         alt="Logo PolskiMon — bé quái trắng đội mũ đỏ cầm cờ Ba Lan"
         width={size}
         height={size}
-        className="shrink-0 rounded-xl"
+        className="shrink-0 rounded-[10px]"
         style={{ width: size, height: size }}
       />
       {withText && (

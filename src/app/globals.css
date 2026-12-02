@@ -11,6 +11,21 @@
   --sage: #a5b49d;
   --butter: #e8ddae;
   --forest: #263b32;
+  --radius: 10px;
+}
+
+/* Dark theme — cùng bộ token, nền tối #191d1a. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #191d1a;
+    --ink: #efede6;
+    --charcoal: #b0ada1;
+    --line: #343932;
+    --red: #d06a5c;
+    --sage: #8fa584;
+    --butter: #c9bd8a;
+    --forest: #2e463c;
+  }
 }
 
 html {

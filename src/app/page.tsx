@@ -125,7 +125,7 @@ export default function Home() {
             <BrandMark size={46} onHome={goLanding} />
             <button
               onClick={goApp}
-              className="rounded-xl bg-ink px-4 py-2.5 text-[14px] font-bold text-white"
+              className="rounded-[10px] border-2 border-forest px-4 py-2.5 text-[14px] font-bold text-forest transition hover:bg-forest hover:text-white"
             >
               Vào học
             </button>
@@ -136,10 +136,10 @@ export default function Home() {
             progress={progress}
           />
           <footer className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-            <BrandMark size={34} onHome={goLanding} />
+            <BrandMark size={30} onHome={goLanding} />
             <p className="text-[13px] text-charcoal">
-              PolskiMon · Học tiếng Ba Lan từ con số 0, cho người Việt · MVP 3 bài đầu ·
-              Tiến độ lưu trên trình duyệt của bạn, chưa có tài khoản.
+              PolskiMon — học tiếng Ba Lan cho người Việt · Lộ trình A0 → A1 · 45 từ
+              trong 3 bài đầu
             </p>
           </footer>
         </div>
@@ -189,7 +189,7 @@ export default function Home() {
                   <strong>Đã thuộc</strong> hoặc <strong>Chưa thuộc</strong>.
                 </p>
                 {reviewQueue.length === 0 || reviewIdx >= reviewQueue.length ? (
-                  <div className="mt-6 rounded-2xl border border-line bg-white p-8 text-center">
+                  <div className="mt-6 rounded-[10px] border border-line bg-white p-8 text-center">
                     <p className="font-polish text-3xl">Bạn thuộc hết rồi!</p>
                     <p className="mt-2 text-charcoal">
                       Tuyệt vời — 45/45 từ đã thuộc. Học thêm bài mới hoặc làm lại quiz để
@@ -197,7 +197,7 @@ export default function Home() {
                     </p>
                     <button
                       onClick={() => setSection("dashboard")}
-                      className="mt-4 rounded-xl bg-polred px-5 py-3 font-bold text-white"
+                      className="mt-4 rounded-[10px] bg-polred px-5 py-3 font-bold text-white"
                     >
                       Về tổng quan
                     </button>
@@ -215,7 +215,7 @@ export default function Home() {
                         <div
                           className={`flip-inner relative h-64 w-full ${reviewFlipped ? "flipped" : ""}`}
                         >
-                          <div className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-line bg-white p-6 text-center">
+                          <div className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-[10px] border border-line bg-white p-6 text-center">
                             <p className="font-polish text-4xl">{reviewWord.pl}</p>
                             <p className="mt-3 font-mono text-[13px] text-charcoal">
                               Đọc: {reviewWord.pron}
@@ -224,7 +224,7 @@ export default function Home() {
                               Bấm vào thẻ để lật xem nghĩa
                             </p>
                           </div>
-                          <div className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center rounded-2xl bg-forest p-6 text-center text-white">
+                          <div className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center rounded-[10px] bg-forest p-6 text-center text-white">
                             <p className="text-2xl font-bold">{reviewWord.vi}</p>
                             <p className="font-polish mt-2 text-[16px] italic text-butter">
                               {reviewWord.ex}
@@ -244,13 +244,13 @@ export default function Home() {
                       <div className="mt-4 grid grid-cols-2 gap-3">
                         <button
                           onClick={() => reviewAnswer(false)}
-                          className="flex items-center justify-center gap-2 rounded-xl border-2 border-line bg-white px-4 py-3.5 font-bold transition hover:border-polred hover:text-polred"
+                          className="flex items-center justify-center gap-2 rounded-[10px] border-2 border-line bg-white px-4 py-3.5 font-bold transition hover:border-polred hover:text-polred"
                         >
                           <X size={18} /> Chưa thuộc
                         </button>
                         <button
                           onClick={() => reviewAnswer(true)}
-                          className="flex items-center justify-center gap-2 rounded-xl bg-forest px-4 py-3.5 font-bold text-white transition hover:opacity-90"
+                          className="flex items-center justify-center gap-2 rounded-[10px] bg-forest px-4 py-3.5 font-bold text-white transition hover:opacity-90"
                         >
                           <Check size={18} /> Đã thuộc · +2 XP
                         </button>

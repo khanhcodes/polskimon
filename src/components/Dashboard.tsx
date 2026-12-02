@@ -60,7 +60,7 @@ export default function Dashboard({
 
   return (
     <div className="fade-up">
-      <div className="overflow-hidden rounded-2xl border border-line bg-white">
+      <div className="overflow-hidden rounded-[10px] border border-line bg-white">
         <WarsawHero className="h-36 w-full object-cover sm:h-44" />
         <div className="px-6 py-6 sm:px-8">
           <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
@@ -76,7 +76,7 @@ export default function Dashboard({
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px]">
         {/* Cột chính */}
         <div>
-          <section className="rounded-2xl border border-line bg-forest p-6 text-white sm:p-7">
+          <section className="rounded-[10px] border border-line bg-forest p-6 text-white sm:p-7">
             <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-butter">
               Tiếp tục học · Bài {nextLesson.id}
             </p>
@@ -90,7 +90,7 @@ export default function Dashboard({
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => onOpenLesson(nextLesson.id)}
-                className="flex items-center gap-2 rounded-xl bg-polred px-5 py-3 font-bold text-white transition hover:bg-[#b03d32]"
+                className="flex items-center gap-2 rounded-[10px] bg-polred px-5 py-3 font-bold text-white transition hover:bg-[#b03d32]"
               >
                 Học tiếp <ArrowRight size={17} />
               </button>
@@ -112,7 +112,7 @@ export default function Dashboard({
                     key={l.id}
                     onClick={() => open && onOpenLesson(l.id)}
                     disabled={!open}
-                    className="flex w-full items-center gap-4 rounded-2xl border border-line bg-white px-5 py-4 text-left transition enabled:hover:border-polred disabled:opacity-60"
+                    className="flex w-full items-center gap-4 rounded-[10px] border border-line bg-white px-5 py-4 text-left transition enabled:hover:border-polred disabled:opacity-60"
                   >
                     <span
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-[15px] font-bold ${
@@ -143,7 +143,7 @@ export default function Dashboard({
 
         {/* Cột phụ */}
         <aside className="space-y-4">
-          <div className="rounded-2xl border border-line bg-white p-5">
+          <div className="rounded-[10px] border border-line bg-white p-5">
             <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wider text-charcoal">
               <Target size={15} className="text-polred" /> Mục tiêu hôm nay
             </p>
@@ -159,11 +159,11 @@ export default function Dashboard({
             </div>
             <p className="mt-2 flex items-center gap-1 text-[13px] text-charcoal">
               <Flame size={14} className="text-polred" /> Chuỗi {progress.streak} ngày ·{" "}
-              {progress.xp} XP · Cấp {level} (còn {100 - xpIntoLevel(progress.xp)} XP lên cấp)
+              {progress.xp} XP · Cấp {level} (còn {200 - xpIntoLevel(progress.xp)} XP lên cấp)
             </p>
           </div>
 
-          <div className="rounded-2xl border border-line bg-white p-5">
+          <div className="rounded-[10px] border border-line bg-white p-5">
             <p className="text-[13px] font-bold uppercase tracking-wider text-charcoal">
               Ôn từ vựng
             </p>
@@ -173,26 +173,26 @@ export default function Dashboard({
             </p>
             <button
               onClick={onReview}
-              className="mt-3 w-full rounded-xl bg-ink px-4 py-2.5 font-bold text-white"
+              className="mt-3 w-full rounded-[10px] bg-ink px-4 py-2.5 font-bold text-white"
             >
               Ôn ngay
             </button>
             <button
               onClick={onPronunciation}
-              className="mt-2 w-full rounded-xl border border-line px-4 py-2.5 font-bold"
+              className="mt-2 w-full rounded-[10px] border border-line px-4 py-2.5 font-bold"
             >
               Luyện phát âm 16 âm
             </button>
           </div>
 
-          <div className="rounded-2xl border border-line bg-white p-5">
+          <div className="rounded-[10px] border border-line bg-white p-5">
             <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wider text-charcoal">
               <Lightbulb size={15} className="text-polred" /> Gợi ý cho bạn
             </p>
             <p className="mt-2 text-[14px] leading-relaxed text-charcoal">{insight}</p>
           </div>
 
-          <div className="rounded-2xl border border-line bg-white p-5">
+          <div className="rounded-[10px] border border-line bg-white p-5">
             <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wider text-charcoal">
               <Clock size={15} className="text-polred" /> Hoạt động 7 ngày qua
             </p>

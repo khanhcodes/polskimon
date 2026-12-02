@@ -90,7 +90,7 @@ export function Sidebar({
         </div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-paper">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-butter via-[#E07856] to-polred transition-all duration-300"
+            className="h-full rounded-[10px] bg-polred transition-all duration-300"
             style={{ width: `${xpIntoLevel(progress.xp)}%` }}
           />
         </div>

@@ -1,6 +1,6 @@
 // PolskiMon — tiến độ lưu trên trình duyệt (localStorage). MVP: chưa có backend/auth.
 // XP: câu quiz đúng +10, flashcard Đã thuộc (khi đến hạn) +2, qua bài +50.
-// Level: 100 XP / cấp. Quiz đạt 60% mới qua bài và mở khóa bài tiếp theo.
+// Level: 200 XP / cấp. Quiz đạt 60% mới qua bài và mở khóa bài tiếp theo.
 
 export interface Progress {
   xp: number;
@@ -53,11 +53,11 @@ export function todayKey(): string {
 }
 
 export function levelFor(xp: number): number {
-  return Math.floor(xp / 100) + 1;
+  return Math.floor(xp / 200) + 1;
 }
 
 export function xpIntoLevel(xp: number): number {
-  return xp % 100;
+  return xp % 200;
 }
 
 /** Cập nhật streak khi học trong ngày: hôm nay nối tiếp hôm qua thì +1, cách ngày thì reset về 1. */

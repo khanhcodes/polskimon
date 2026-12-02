@@ -19,7 +19,7 @@ export default function Pronunciation() {
         {SOUNDS.map((s) => (
           <article
             key={s.char}
-            className="rounded-2xl border border-line bg-white p-5"
+            className="rounded-[10px] border border-line bg-white p-5"
           >
             <div className="flex items-start justify-between">
               <span className="font-polish text-4xl text-polred">{s.char}</span>
@@ -40,7 +40,7 @@ export default function Pronunciation() {
           </article>
         ))}
       </div>
-      <div className="mt-6 rounded-2xl bg-butter/60 p-5">
+      <div className="mt-6 rounded-[10px] bg-butter/60 p-5">
         <h2 className="text-lg">Mẹo nhanh cho người Việt</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] leading-relaxed text-charcoal">
           <li>
