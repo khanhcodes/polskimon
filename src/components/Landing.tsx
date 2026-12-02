@@ -64,11 +64,11 @@ const FEATURES = [
 
 // Mon — pills nguyên văn artifact (chấm màu + mô tả đầy đủ).
 const MON_PILLS: { dot: string; text: string }[] = [
-  { dot: "bg-polred", text: "Đỏ — nền logo & mũ của Mon" },
-  { dot: "bg-white ring-1 ring-line", text: "Trắng — bộ lông xù của Mon" },
+  { dot: "bg-polred", text: "Đỏ — kiên trì" },
+  { dot: "bg-white ring-1 ring-line", text: "Trắng — tinh nghịch" },
   {
     dot: "bg-[linear-gradient(to_bottom,#ffffff_50%,#C8463B_50%)] ring-1 ring-line",
-    text: "Cờ Ba Lan — trắng trên, đỏ dưới",
+    text: "Cờ Ba Lan — polski guy",
   },
 ];
 
