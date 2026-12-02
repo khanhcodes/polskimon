@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://polskimon.vercel.app/sitemap.xml
