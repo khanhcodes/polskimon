@@ -9,7 +9,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowLeft, Check, RotateCcw, Volume2, X } from "lucide-react";
+import { ArrowLeft, RotateCcw } from "lucide-react";
 import type { Checkpoint, CheckpointExercise } from "@/lib/data";
 import type { Progress } from "@/lib/progress";
 
@@ -103,10 +103,10 @@ function ExerciseCard({
     onResult(ok);
   }
 
-  const nextLabel = isLast ? "Xem kết quả" : "Bài tiếp theo";
+  const nextLabel = isLast ? "Xem kết quả" : "Tiếp tục";
 
   return (
-    <div className="rounded-[10px] border border-line bg-white p-6 sm:p-8">
+    <div className="rounded-[10px] border border-line bg-card p-6 sm:p-8">
       <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
         {KIND_LABEL[ex.kind]}
       </p>
@@ -114,7 +114,7 @@ function ExerciseCard({
       {ex.kind === "build" && (
         <>
           <p className="mt-3 text-[15px] text-charcoal">
-            Viết lại câu này bằng tiếng Ba Lan — chạm vào các từ theo đúng thứ tự:
+            Đặt câu tiếng Ba Lan có nghĩa là:
           </p>
           <p className="font-polish mt-2 text-2xl">“{ex.vi}”</p>
           <div className="mt-5 min-h-14 rounded-[10px] border-2 border-dashed border-line bg-paper p-3">
@@ -156,7 +156,7 @@ function ExerciseCard({
                   className={`rounded-[10px] border px-4 py-2.5 font-polish text-[16px] font-bold transition ${
                     disabled
                       ? "border-line bg-paper opacity-40"
-                      : "border-line bg-white hover:border-polred"
+                      : "border-line bg-card hover:border-polred"
                   }`}
                 >
                   {t}
@@ -170,12 +170,18 @@ function ExerciseCard({
               disabled={picked.length === 0}
               className="mt-5 w-full rounded-[10px] bg-ink px-4 py-3 font-bold text-white transition enabled:hover:opacity-90 disabled:opacity-40"
             >
-              Kiểm tra câu này
+              Kiểm tra câu
             </button>
           ) : (
             <Feedback
-              ok={checked.ok}
-              correctText={`Đáp án: ${ex.answer.join(" ")}`}
+              headline={
+                checked.ok ? (
+                  <span className="text-forest">Chính xác — câu ghép đúng từng từ!</span>
+                ) : (
+                  <span className="text-polred">Chưa đúng thứ tự.</span>
+                )
+              }
+              body={checked.ok ? null : `Đáp án: ${ex.answer.join(" ")}`}
               note={ex.note}
               nextLabel={nextLabel}
               onNext={onNext}
@@ -213,12 +219,22 @@ function ExerciseCard({
             </button>
           ) : (
             <Feedback
-              ok={checked.ok}
-              correctText={
-                checked.flagged
-                  ? `Đúng! Đáp án chuẩn có dấu: ${ex.answer}`
-                  : `Đáp án: ${ex.answer}`
+              headline={
+                checked.ok ? (
+                  checked.flagged ? (
+                    <span className="text-forest">
+                      Đúng rồi — nhưng đáp án chuẩn có dấu: “{ex.answer}”.
+                    </span>
+                  ) : (
+                    <span className="text-forest">Chính xác, đủ dấu!</span>
+                  )
+                ) : (
+                  <span className="text-polred">
+                    Chưa đúng — đáp án: “{ex.answer}”.
+                  </span>
+                )
               }
+              body={null}
               note={ex.note}
               nextLabel={nextLabel}
               onNext={onNext}
@@ -243,9 +259,9 @@ function ExerciseCard({
                     checked === null
                       ? "border-line hover:border-polred"
                       : isAnswer
-                        ? "border-forest bg-[#EAF0E8] font-bold text-forest"
+                        ? "border-forest bg-[var(--soft-green)] font-bold text-forest"
                         : isPicked
-                          ? "border-polred bg-[#FBEBE8] text-polred"
+                          ? "border-polred bg-[var(--soft-red)] text-polred"
                           : "border-line opacity-60"
                   }`}
                 >
@@ -262,8 +278,16 @@ function ExerciseCard({
           </div>
           {checked !== null && (
             <Feedback
-              ok={checked.ok}
-              correctText={`Giải thích: ${ex.explainVi}`}
+              headline={
+                checked.ok ? (
+                  <span className="text-forest">Chính xác!</span>
+                ) : (
+                  <span className="text-polred">
+                    Chưa đúng — đáp án: {ex.answer}
+                  </span>
+                )
+              }
+              body={`Giải thích: ${ex.explainVi}`}
               note={null}
               nextLabel={nextLabel}
               onNext={onNext}
@@ -276,30 +300,22 @@ function ExerciseCard({
 }
 
 function Feedback({
-  ok,
-  correctText,
+  headline,
+  body,
   note,
   nextLabel,
   onNext,
 }: {
-  ok: boolean;
-  correctText: string;
+  headline: React.ReactNode;
+  body: string | null;
   note: string | null;
   nextLabel: string;
   onNext: () => void;
 }) {
   return (
     <div className="mt-5">
-      <p className="text-[15px] font-bold">
-        {ok ? (
-          <span className="text-forest">Chính xác!</span>
-        ) : (
-          <span className="text-polred">Chưa đúng — {correctText}</span>
-        )}
-      </p>
-      {ok && correctText.startsWith("Đáp án:") && (
-        <p className="mt-1 text-[14px] text-charcoal">{correctText}</p>
-      )}
+      <p className="text-[15px] font-bold">{headline}</p>
+      {body && <p className="mt-1 text-[14px] text-charcoal">{body}</p>}
       {note && <p className="mt-2 text-[14px] leading-relaxed text-charcoal">{note}</p>}
       <button
         onClick={onNext}
@@ -324,13 +340,13 @@ export default function CheckpointView({
 }) {
   const [idx, setIdx] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [lastXpGain, setLastXpGain] = useState(0);
   const correctRef = useRef(0);
   const doneCalledRef = useRef(false);
   const [correctShown, setCorrectShown] = useState(0);
 
   const ex = checkpoint.exercises[idx];
   const isLast = idx + 1 >= checkpoint.exercises.length;
-  const best = progress.bestScore[checkpoint.id];
 
   function handleResult(ok: boolean) {
     if (ok) {
@@ -342,6 +358,12 @@ export default function CheckpointView({
   function handleNext() {
     if (isLast) {
       const pct = Math.round((correctRef.current / checkpoint.exercises.length) * 100);
+      // XP như artifact: qua lần đầu +50, qua lại mà điểm cao hơn +10.
+      const wasPassed = progress.completed.includes(checkpoint.id);
+      const prevBest = progress.bestScore[checkpoint.id] ?? 0;
+      const xpGain =
+        pct >= 60 && !wasPassed ? 50 : pct >= 60 && pct > prevBest ? 10 : 0;
+      setLastXpGain(xpGain);
       setFinished(true);
       if (!doneCalledRef.current) {
         doneCalledRef.current = true;
@@ -355,6 +377,7 @@ export default function CheckpointView({
   function restart() {
     correctRef.current = 0;
     setCorrectShown(0);
+    setLastXpGain(0);
     setIdx(0);
     setFinished(false);
     doneCalledRef.current = false;
@@ -369,7 +392,7 @@ export default function CheckpointView({
         onClick={onBack}
         className="mb-4 flex items-center gap-1 text-[14px] font-bold text-charcoal hover:text-ink"
       >
-        <ArrowLeft size={16} /> Quay lại tổng quan
+        <ArrowLeft size={16} /> Lộ trình
       </button>
       <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
         Bài tổng kết · Sau Bài {checkpoint.afterLesson}
@@ -379,37 +402,34 @@ export default function CheckpointView({
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-charcoal">
         {checkpoint.intro}
       </p>
-      <div className="mt-3 flex flex-wrap gap-2 font-mono text-[12px] font-bold">
-        <span className="rounded-full bg-butter px-3 py-1">10 bài tập · khó hơn quiz thường</span>
-        {best !== undefined && (
-          <span className="rounded-full bg-white px-3 py-1 ring-1 ring-line">
-            Điểm cao nhất {best}%
-          </span>
-        )}
-      </div>
 
       <div className="mt-6 mx-auto max-w-2xl">
         {finished ? (
-          <div className="rounded-[10px] border border-line bg-white p-8 text-center">
+          <div className="rounded-[10px] border border-line bg-card p-8 text-center">
             <p className="font-polish text-4xl">{pct}%</p>
             <p className="mt-2 text-[16px]">
-              Bạn đúng {correctRef.current}/{checkpoint.exercises.length} bài.{" "}
-              {passed
-                ? "Đã qua bài tổng kết! Mục tiếp theo đã mở khóa."
-                : "Chưa đạt 60% — ôn lại các bài trước rồi làm lại nhé, không sao cả."}
+              Đúng {correctRef.current}/{checkpoint.exercises.length} câu — cần đạt
+              ít nhất 60% để qua bài tổng kết và mở phần tiếp theo.
+            </p>
+            <p className="mt-1 text-[16px] font-bold">
+              {passed ? (
+                <span className="text-forest">
+                  {lastXpGain > 0
+                    ? `Đã qua bài tổng kết! +${lastXpGain} XP`
+                    : "Đã qua bài tổng kết!"}
+                </span>
+              ) : (
+                <span className="text-polred">
+                  Chưa qua — ôn lại các bài vừa học rồi thử lại nhé.
+                </span>
+              )}
             </p>
             <div className="mt-5 flex justify-center gap-2">
-              <button
-                onClick={onBack}
-                className="rounded-[10px] border border-line px-4 py-2.5 font-bold"
-              >
-                Về tổng quan
-              </button>
               <button
                 onClick={restart}
                 className="flex items-center gap-1 rounded-[10px] bg-ink px-4 py-2.5 font-bold text-white"
               >
-                <RotateCcw size={15} /> Làm lại
+                <RotateCcw size={15} /> Làm lại bài tổng kết
               </button>
             </div>
           </div>
@@ -417,7 +437,7 @@ export default function CheckpointView({
           <>
             <div className="mb-3 flex items-center justify-between">
               <p className="font-mono text-[13px] font-bold text-charcoal">
-                Bài {idx + 1}/10 · Đúng {correctShown}
+                Câu {idx + 1}/10 · Đúng {correctShown}
               </p>
               <span className="rounded-full bg-butter px-2.5 py-1 font-mono text-[11px] font-bold">
                 {KIND_LABEL[ex.kind].split(" — ")[0]}
@@ -430,10 +450,6 @@ export default function CheckpointView({
               onResult={handleResult}
               onNext={handleNext}
             />
-            <p className="mt-3 flex items-center justify-center gap-2 text-center text-[13px] text-charcoal">
-              <Volume2 size={14} /> Mẹo: đọc to câu trả lời sau khi làm xong — nhớ lâu
-              hơn chỉ nhìn.
-            </p>
           </>
         )}
       </div>

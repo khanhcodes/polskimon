@@ -53,7 +53,7 @@ src/
     progress.ts    # XP / streak / localStorage
   components/
     BrandMark.tsx  # logo PolskiMon (bấm vào → landing page)
-    HeaderLinks.tsx # link tác giả (chỉ icon người → khanhcodes.github.io) + Donate me (PayPal)
+    HeaderLinks.tsx # link tác giả 'Made by K' (text trơn, không viền → khanhcodes.github.io) + Donate me (PayPal)
     Sidebar.tsx    # sidebar desktop + bottom nav mobile
     Landing.tsx    # landing tương tác: nghe thử, mini quiz 3 câu, lộ trình 11 mục
     Dashboard.tsx  # tổng quan editorial, tiếp tục học, gợi ý, hoạt động 7 ngày
@@ -86,9 +86,9 @@ public/
 - Logo: bấm vào logo/tên **PolskiMon.** luôn về landing page. Mở app mặc định
   là landing.
 - Quiz: 10 câu/bài, đạt **60%** mới qua bài và mở khóa mục tiếp theo trong
-  lộ trình. Câu đúng +10 XP, flashcard Đã thuộc +2 XP, qua bài lần đầu +50 XP
+  lộ trình. Flashcard Đã thuộc (thẻ đến hạn) +2 XP, qua bài lần đầu +50 XP
   (qua lại mà điểm cao hơn +10 XP), 200 XP = 1 cấp.
-- Header: icon tác giả (chỉ icon người, không chữ) → https://khanhcodes.github.io/
+- Header: link tác giả 'Made by K' (text trơn, không viền, không icon) → https://khanhcodes.github.io/
   (tab mới); nút **Donate me** → PayPal donations với business email
   kaitngkhanh@gmail.com (tab mới).
 - Bài tổng kết: 10 bài tập (4 đặt câu ghép từ, 3 điền dạng đúng, 3 chọn câu

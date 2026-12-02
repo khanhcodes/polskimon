@@ -23,7 +23,7 @@ const CLOCK_CHIPS: { pl: string; vi: string }[] = [
 export default function LessonVisual({ kind }: { kind: VisualKind }) {
   return (
     <section
-      className="rounded-[10px] border border-line bg-white p-6"
+      className="rounded-[10px] border border-line bg-card p-6"
       aria-label="Nhìn & nhớ"
     >
       <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
@@ -118,11 +118,11 @@ export default function LessonVisual({ kind }: { kind: VisualKind }) {
             <text x="196" y="60" className="fill-ink text-[13px] font-bold">
               w prawo · phải
             </text>
-            <rect x="196" y="118" width="88" height="34" rx="10" className="fill-white stroke-line" />
+            <rect x="196" y="118" width="88" height="34" rx="10" className="fill-[var(--card)] stroke-line" />
             <text x="240" y="140" textAnchor="middle" className="fill-ink text-[13px] font-bold">
               dworzec · ga
             </text>
-            <rect x="16" y="118" width="96" height="34" rx="10" className="fill-white stroke-line" />
+            <rect x="16" y="118" width="96" height="34" rx="10" className="fill-[var(--card)] stroke-line" />
             <text x="64" y="140" textAnchor="middle" className="fill-ink text-[13px] font-bold">
               przystanek · trạm
             </text>
@@ -144,28 +144,28 @@ export default function LessonVisual({ kind }: { kind: VisualKind }) {
             aria-label="Sơ đồ căn hộ: kuchnia là bếp, sypialnia là phòng ngủ, pokój là phòng khách, łazienka là phòng tắm"
           >
             <rect x="8" y="8" width="284" height="174" className="fill-paper stroke-line" strokeWidth="2" />
-            <rect x="8" y="8" width="132" height="82" className="fill-white stroke-line" />
+            <rect x="8" y="8" width="132" height="82" className="fill-[var(--card)] stroke-line" />
             <text x="74" y="42" textAnchor="middle" className="fill-ink text-[15px] font-bold">
               Kuchnia
             </text>
             <text x="74" y="62" textAnchor="middle" className="fill-charcoal text-[12px]">
               bếp · có stół
             </text>
-            <rect x="140" y="8" width="152" height="82" className="fill-white stroke-line" />
+            <rect x="140" y="8" width="152" height="82" className="fill-[var(--card)] stroke-line" />
             <text x="216" y="42" textAnchor="middle" className="fill-ink text-[15px] font-bold">
               Sypialnia
             </text>
             <text x="216" y="62" textAnchor="middle" className="fill-charcoal text-[12px]">
               phòng ngủ · có łóżko
             </text>
-            <rect x="8" y="90" width="184" height="92" className="fill-white stroke-line" />
+            <rect x="8" y="90" width="184" height="92" className="fill-[var(--card)] stroke-line" />
             <text x="100" y="128" textAnchor="middle" className="fill-ink text-[15px] font-bold">
               Pokój
             </text>
             <text x="100" y="148" textAnchor="middle" className="fill-charcoal text-[12px]">
               phòng khách / phòng chung
             </text>
-            <rect x="192" y="90" width="100" height="92" className="fill-white stroke-line" />
+            <rect x="192" y="90" width="100" height="92" className="fill-[var(--card)] stroke-line" />
             <text x="242" y="128" textAnchor="middle" className="fill-ink text-[15px] font-bold">
               Łazienka
             </text>
@@ -187,7 +187,7 @@ export default function LessonVisual({ kind }: { kind: VisualKind }) {
             role="img"
             aria-label="Sơ đồ cơ thể: głowa là đầu, ręka là tay, brzuch là bụng, noga là chân"
           >
-            <circle cx="100" cy="28" r="17" className="fill-white stroke-ink" strokeWidth="2.5" />
+            <circle cx="100" cy="28" r="17" className="fill-[var(--card)] stroke-ink" strokeWidth="2.5" />
             <line x1="100" y1="45" x2="100" y2="107" className="stroke-ink" strokeWidth="2.5" />
             <line x1="100" y1="62" x2="58" y2="92" className="stroke-ink" strokeWidth="2.5" />
             <line x1="100" y1="62" x2="142" y2="92" className="stroke-ink" strokeWidth="2.5" />

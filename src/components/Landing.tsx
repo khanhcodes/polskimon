@@ -1,7 +1,16 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Volume2, Check, X, Lock } from "lucide-react";
-import { LESSONS, TOTAL_WORDS, FAQS, PATH, pathEntryId, pathTitle, pathSubtitle, CHECKPOINTS } from "@/lib/data";
+import { ArrowRight, Volume2, Check, X, Lock, Star } from "lucide-react";
+import {
+  LESSONS,
+  TOTAL_WORDS,
+  FAQS,
+  PATH,
+  pathEntryId,
+  CHECKPOINTS,
+  SOUNDS,
+  checkpointById,
+} from "@/lib/data";
 import { speak, supportsSpeech } from "@/lib/speech";
 import type { Progress } from "@/lib/progress";
 
@@ -11,43 +20,55 @@ const TRY_WORDS = [
   { pl: "Do zobaczenia", vi: "Hẹn gặp lại" },
 ];
 
+// Mini quiz cố định của artifact (LANDING_QUIZ, 3 câu) — chép nguyên văn.
 const MINI_QUIZ = [
   {
+    prompt: "Dzień dobry",
     q: "“Dzień dobry” nghĩa là gì?",
-    say: "Dzień dobry",
-    options: ["Xin chào (ban ngày)", "Cảm ơn", "Tạm biệt", "Xin lỗi"],
+    options: ["Xin chào (lịch sự, ban ngày)", "Tạm biệt", "Cảm ơn", "Xin lỗi"],
     answer: 0,
   },
   {
-    q: "“pięć” là số mấy?",
-    say: "pięć",
-    options: ["Ba", "Bốn", "Năm", "Mười"],
+    prompt: "Dziękuję",
+    q: "“Dziękuję” nghĩa là gì?",
+    options: ["Xin mời", "Bạn khoẻ không?", "Cảm ơn", "Hẹn gặp lại"],
     answer: 2,
   },
   {
-    q: "“mama” nghĩa là gì?",
-    say: "mama",
-    options: ["Bố", "Mẹ", "Chị gái", "Bà"],
+    prompt: "pięć",
+    q: "“pięć” là số mấy?",
+    options: ["3 — ba", "5 — năm", "7 — bảy", "10 — mười"],
     answer: 1,
   },
 ];
 
+// Tính năng — nguyên văn artifact.
 const FEATURES = [
   {
-    t: "Từ vựng có phát âm",
-    d: "Nghĩa tiếng Việt + cách đọc gần đúng + ví dụ song ngữ.",
+    t: "Nghe phát âm ngay trong bài",
+    d: "Mọi từ và câu ví dụ đều có nút nghe giọng Ba Lan (pl-PL). Nghe xong đọc theo, khỏi đoán cách đọc từ mặt chữ lạ như ł, ą, szcz.",
   },
   {
-    t: "Flashcard 2 lựa chọn",
-    d: "Đã thuộc / Chưa thuộc — đơn giản, ôn lặp lại đúng lúc.",
+    t: "Cách đọc gần đúng cho người Việt",
+    d: "Dưới mỗi từ có phần “Đọc” viết kiểu Việt — ví dụ Dziękuję đọc “điên-cu-dê” — để bạn mở miệng nói được ngay từ lần đầu.",
   },
   {
-    t: "Quiz mở khóa",
-    d: "10 câu mỗi bài, đạt 60% mới qua bài và mở mục tiếp theo.",
+    t: "Ôn thẻ chỉ 2 nút: Đã thuộc / Chưa thuộc",
+    d: "Lật thẻ, tự chấm một trong hai. “Chưa thuộc” quay lại sau 10 phút, “Đã thuộc” được +2 XP và lùi lịch ôn xa dần — nhớ lâu mà không rối.",
   },
   {
-    t: "16 âm đặc biệt",
-    d: "ą ę ł ś ć ń ź ż… với mẹo riêng cho người Việt.",
+    t: "Kiểm tra 10 câu, qua 60% mở bài mới",
+    d: "Quiz hỏi cả hai chiều Ba Lan ↔ Việt và có câu nghe. Đạt 60% là qua bài, nhận XP và mở khoá bài tiếp theo trên lộ trình.",
+  },
+];
+
+// Mon — pills nguyên văn artifact (chấm màu + mô tả đầy đủ).
+const MON_PILLS: { dot: string; text: string }[] = [
+  { dot: "bg-polred", text: "Đỏ — nền logo & mũ của Mon" },
+  { dot: "bg-white ring-1 ring-line", text: "Trắng — bộ lông xù của Mon" },
+  {
+    dot: "bg-[linear-gradient(to_bottom,#ffffff_50%,#C8463B_50%)] ring-1 ring-line",
+    text: "Cờ Ba Lan — trắng trên, đỏ dưới",
   },
 ];
 
@@ -91,6 +112,12 @@ export default function Landing({
       setMiniPicked(null);
     }
   }
+  function resetMini() {
+    setMiniIdx(0);
+    setMiniPicked(null);
+    setMiniScore(0);
+    setMiniDone(false);
+  }
 
   return (
     <div className="fade-up">
@@ -98,15 +125,15 @@ export default function Landing({
       <section className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-start">
         <div className="pt-2 lg:pt-8">
           <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
-            PolskiMon · Cho người Việt · A0 → A1
+            Dành cho người Việt · Từ A0 lên A1
           </p>
           <h1 className="mt-3 text-4xl leading-[1.25] sm:text-5xl">
             Học tiếng Ba Lan từ con số 0 — cho người Việt
           </h1>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-charcoal">
-            Chào hỏi, đếm số, gia đình, thời gian, ăn uống, đi lại, nhà cửa, sức
-            khoẻ — bằng tiếng Việt, có phát âm, flashcard và kiểm tra. Mỗi ngày chỉ
-            10 phút, học đến đâu chắc đến đó.
+            PolskiMon — không cần biết trước một chữ nào. Học qua tiếng Việt: mỗi
+            từ có nghĩa, cách đọc gần đúng, câu ví dụ và nút nghe phát âm. Ngày đầu
+            tiên bạn đã chào hỏi và giới thiệu được bản thân.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
@@ -124,41 +151,43 @@ export default function Landing({
               <Volume2 size={17} /> Nghe thử: Dzień dobry
             </button>
           </div>
-          {/* Số liệu có nhãn */}
-          <dl className="mt-8 flex gap-8 border-t border-line pt-5">
+          {/* Số liệu có nhãn — 4 chỉ số, số mono 24px */}
+          <dl className="mt-8 flex flex-wrap gap-8 border-t border-line pt-5">
             <div>
               <dt className="text-[12px] font-bold uppercase tracking-wider text-charcoal">
-                Từ vựng
+                Từ &amp; cụm từ
               </dt>
-              <dd className="mt-1 font-mono text-3xl font-bold">{TOTAL_WORDS}</dd>
+              <dd className="mt-1 font-mono text-2xl font-bold">{TOTAL_WORDS}</dd>
             </div>
             <div>
               <dt className="text-[12px] font-bold uppercase tracking-wider text-charcoal">
                 Bài học
               </dt>
-              <dd className="mt-1 font-mono text-3xl font-bold">{LESSONS.length}</dd>
+              <dd className="mt-1 font-mono text-2xl font-bold">{LESSONS.length}</dd>
             </div>
             <div>
               <dt className="text-[12px] font-bold uppercase tracking-wider text-charcoal">
                 Bài tổng kết
               </dt>
-              <dd className="mt-1 font-mono text-3xl font-bold">{CHECKPOINTS.length}</dd>
+              <dd className="mt-1 font-mono text-2xl font-bold">{CHECKPOINTS.length}</dd>
+            </div>
+            <div>
+              <dt className="text-[12px] font-bold uppercase tracking-wider text-charcoal">
+                Âm đặc biệt
+              </dt>
+              <dd className="mt-1 font-mono text-2xl font-bold">{SOUNDS.length}</dd>
             </div>
           </dl>
-          <p className="mt-3 text-[13px] text-charcoal">
-            Giọng đọc máy trên trình duyệt của bạn (giọng pl-PL), không phải bản thu
-            người bản xứ.
-          </p>
           {!supportsSpeech() && (
-            <p className="mt-2 text-[13px] text-polred">
-              Trình duyệt này không hỗ trợ đọc giọng nói — bạn vẫn học từ vựng và làm
-              quiz bình thường.
+            <p className="mt-3 text-[13px] text-polred">
+              Trình duyệt này không hỗ trợ phát âm tự động — vào app bạn vẫn học được
+              bằng phần “Đọc” dưới mỗi từ.
             </p>
           )}
         </div>
 
         {/* Thẻ phát âm thử — ảnh Warsaw thật phía trên */}
-        <div className="overflow-hidden rounded-[10px] border border-line bg-white">
+        <div className="overflow-hidden rounded-[10px] border border-line bg-card">
           <Image
             src="/warsaw-banner.png"
             alt="Phố cổ Warsaw: nhà mái đỏ và tháp xanh ngọc"
@@ -184,6 +213,10 @@ export default function Landing({
             >
               <Volume2 size={15} /> Nghe phát âm
             </button>
+            <p className="mt-3 text-[14px] leading-relaxed text-charcoal">
+              Nghĩa: Xin chào (lịch sự, ban ngày) · Đọc: điên đo-bry — “ń” đọc như
+              “nh” trong “nhà”.
+            </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {TRY_WORDS.map((w) => (
                 <button
@@ -208,43 +241,53 @@ export default function Landing({
       </section>
 
       {/* MINI QUIZ + LỘ TRÌNH — chung một khung, 2 cột */}
-      <section className="mt-12 rounded-[10px] border border-line bg-white p-6 sm:p-8">
+      <section className="mt-12 rounded-[10px] border border-line bg-card p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-2">
           {/* Mini quiz */}
           <div>
-            <h2 className="text-2xl">Mini quiz: 3 câu đầu tiên</h2>
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
+              Thử ngay, không cần đăng ký
+            </p>
+            <h2 className="mt-2 text-2xl">Mini quiz: 3 câu đầu tiên</h2>
             {miniDone ? (
               <div className="mt-4">
-                <p className="font-polish text-3xl text-forest">
-                  {miniScore}/3 câu đúng
-                </p>
+                <p className="font-polish text-3xl text-forest">{miniScore}/3</p>
                 <p className="mt-2 text-charcoal">
                   {miniScore === 3
-                    ? "Quá tốt — bạn có tai nghe tiếng Ba Lan đấy. Vào học Bài 1 thôi!"
-                    : "Tốt rồi — bắt đầu từ Bài 1, 3 câu này sẽ thành dễ ợt."}
+                    ? "Đúng hết! Bạn đã sẵn sàng cho Bài 1 rồi."
+                    : "Tốt rồi — vào Bài 1 học lại mấy từ này cho chắc nhé."}
                 </p>
-                <button
-                  onClick={onStart}
-                  className="mt-4 rounded-[10px] bg-polred px-5 py-3 font-bold text-white"
-                >
-                  Vào học ngay
-                </button>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <button
+                    onClick={onStart}
+                    className="rounded-[10px] bg-polred px-5 py-3 font-bold text-white"
+                  >
+                    Bắt đầu học
+                  </button>
+                  <button
+                    onClick={resetMini}
+                    className="rounded-[10px] border border-line px-5 py-3 font-bold"
+                  >
+                    Làm lại quiz
+                  </button>
+                </div>
               </div>
             ) : (
               <>
                 <p className="mt-1 text-[13px] font-bold text-charcoal">
-                  Câu {miniIdx + 1}/3
+                  Câu {miniIdx + 1} / 3 · Đúng: {miniScore}
                 </p>
                 <div className="mt-2 flex items-start gap-3">
-                  <p className="font-polish flex-1 text-3xl leading-snug">{q.q}</p>
+                  <p className="font-polish flex-1 text-3xl leading-snug">{q.prompt}</p>
                   <button
-                    onClick={() => speak(q.say)}
+                    onClick={() => speak(q.prompt)}
                     className="mt-1 flex shrink-0 items-center gap-1 rounded-[10px] border border-line px-3 py-2 text-[13px] font-bold transition hover:border-polred hover:text-polred"
-                    aria-label={`Nghe phát âm ${q.say}`}
+                    aria-label={`Nghe phát âm ${q.prompt}`}
                   >
                     <Volume2 size={15} /> Nghe
                   </button>
                 </div>
+                <p className="mt-2 text-[15px] text-charcoal">{q.q}</p>
                 <div className="mt-4 flex flex-col gap-2">
                   {q.options.map((opt, i) => {
                     const isAnswer = i === q.answer;
@@ -258,9 +301,9 @@ export default function Landing({
                           miniPicked === null
                             ? "border-line hover:border-polred"
                             : isAnswer
-                              ? "border-forest bg-[#EAF0E8] text-forest"
+                              ? "border-forest bg-[var(--soft-green)] text-forest"
                               : isPicked
-                                ? "border-polred bg-[#FBEBE8] text-polred"
+                                ? "border-polred bg-[var(--soft-red)] text-polred"
                                 : "border-line opacity-60"
                         }`}
                       >
@@ -294,19 +337,22 @@ export default function Landing({
             )}
           </div>
 
-          {/* Lộ trình — danh sách đánh số 01/02/03 */}
+          {/* Lộ trình — danh sách đánh số theo bài */}
           <div>
-            <h2 className="text-2xl">Lộ trình học, theo thứ tự</h2>
-            <p className="mt-1 text-charcoal">
-              Mỗi bài: học từ vựng → ôn bằng thẻ ghi nhớ → làm kiểm tra 10 câu, đạt
-              60% thì mở mục tiếp theo. Sau mỗi 3 bài có một bài tổng kết riêng: tự
-              đặt câu, điền dạng đúng của từ và trả lời những câu hỏi khó hơn.
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
+              Lộ trình
             </p>
+            <h2 className="mt-2 text-2xl">8 bài theo thứ tự, tổng kết sau mỗi 3 bài</h2>
             <ol className="mt-4 divide-y divide-line border-y border-line">
-              {PATH.map((entry, i) => {
+              {PATH.map((entry) => {
                 const id = pathEntryId(entry);
                 const open = unlocked.has(id);
                 const done = progress.completed.includes(id);
+                const isLesson = entry.kind === "lesson";
+                const lesson = isLesson
+                  ? LESSONS.find((l) => l.id === entry.id)
+                  : undefined;
+                const checkpoint = !isLesson ? checkpointById(entry.id) : undefined;
                 return (
                   <li key={String(id)}>
                     <button
@@ -318,15 +364,30 @@ export default function Landing({
                       disabled={!open}
                       className="flex w-full items-center gap-4 py-4 text-left transition enabled:hover:opacity-80 disabled:opacity-60"
                     >
-                      <span className="font-mono text-2xl font-bold text-polred">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
+                      {isLesson ? (
+                        <span className="font-mono text-2xl font-bold text-polred">
+                          {String(lesson!.id).padStart(2, "0")}
+                        </span>
+                      ) : (
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-polred text-white">
+                          <Star size={16} />
+                        </span>
+                      )}
                       <span className="min-w-0 flex-1">
-                        <span className="block text-[16px] font-bold">
-                          {pathTitle(entry)}
+                        <span className="flex flex-wrap items-center gap-2">
+                          <span className="block text-[16px] font-bold">
+                            {isLesson ? lesson!.title : checkpoint!.title}
+                          </span>
+                          {!isLesson && (
+                            <span className="rounded-full border border-line px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-charcoal">
+                              Đặt câu · khó hơn
+                            </span>
+                          )}
                         </span>
                         <span className="font-polish block truncate text-[14px] italic text-charcoal">
-                          {pathSubtitle(entry)}
+                          {isLesson
+                            ? `${lesson!.subtitlePl} · ${lesson!.words.length} từ mới`
+                            : `${checkpoint!.titlePl} · 10 bài tập sau Bài ${checkpoint!.afterLesson}`}
                         </span>
                       </span>
                       {done ? (
@@ -343,52 +404,64 @@ export default function Landing({
                 );
               })}
             </ol>
+            <p className="mt-4 text-[14px] leading-relaxed text-charcoal">
+              Mỗi bài: học từ vựng → ôn bằng thẻ ghi nhớ → làm kiểm tra 10 câu, đạt
+              60% thì mở mục tiếp theo. Sau mỗi 3 bài có một bài tổng kết riêng: tự
+              đặt câu, điền dạng đúng của từ và trả lời những câu hỏi khó hơn.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* MON — thẻ trắng, logo 220px */}
-      <section className="mt-12 rounded-[10px] border border-line bg-white p-6 sm:p-10">
-        <div className="flex flex-col items-center gap-8 text-center sm:flex-row sm:text-left">
+      {/* MON — thẻ trắng, logo 220px, bo 24px */}
+      <section className="mt-12 rounded-[10px] border border-line bg-card p-6 sm:p-10">
+        <div className="grid items-center gap-8 lg:grid-cols-[220px_1fr_auto]">
           <Image
             src="/polskimon-logo.webp"
             alt="Mon — linh vật PolskiMon"
             width={220}
             height={220}
-            className="h-[220px] w-[220px] shrink-0 rounded-[10px]"
+            className="mx-auto h-[220px] w-[220px] shrink-0 rounded-[24px]"
           />
-          <div>
-            <h2 className="text-3xl">Chào bạn, mình là Mon!</h2>
-            <p className="mt-3 max-w-xl text-[16px] leading-relaxed text-charcoal">
-              Mình là bé quái trắng xù xù của PolskiMon.
+          <div className="text-center lg:text-left">
+            <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
+              Linh vật của app
             </p>
-            <p className="mt-2 max-w-xl text-[16px] leading-relaxed text-charcoal">
-              Mình sẽ đồng hành cùng bạn từ câu “Dzień dobry” đầu tiên. Học đều mỗi
-              ngày, Mon sẽ lớn lên cùng chuỗi ngày học của bạn.
+            <h2 className="mt-2 text-3xl">Chào bạn, mình là Mon!</h2>
+            <p className="mx-auto mt-3 max-w-xl text-[16px] leading-relaxed text-charcoal lg:mx-0">
+              Mình là bé quái trắng xù xù của PolskiMon. Mình sẽ đồng hành cùng bạn
+              từ câu “Dzień dobry” đầu tiên. Học đều mỗi ngày, Mon sẽ lớn lên cùng
+              chuỗi ngày học của bạn.
             </p>
-            <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
-              {["Đỏ", "Trắng", "Cờ Ba Lan"].map((pill) => (
+            <div className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start">
+              {MON_PILLS.map((pill) => (
                 <span
-                  key={pill}
-                  className="rounded-full border border-line bg-paper px-3.5 py-1.5 text-[13px] font-bold"
+                  key={pill.text}
+                  className="flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5 text-[13px] font-bold"
                 >
-                  {pill}
+                  <span className={`h-3 w-3 shrink-0 rounded-full ${pill.dot}`} />
+                  {pill.text}
                 </span>
               ))}
             </div>
-            <button
-              onClick={onStart}
-              className="mt-5 rounded-[10px] bg-polred px-6 py-3 font-bold text-white transition hover:bg-[#b03d32]"
-            >
-              Học cùng Mon
-            </button>
           </div>
+          <button
+            onClick={onStart}
+            className="mx-auto flex items-center gap-2 rounded-[10px] bg-polred px-6 py-3 font-bold text-white transition hover:bg-[#b03d32] lg:mx-0"
+          >
+            Học cùng Mon <ArrowRight size={17} />
+          </button>
         </div>
       </section>
 
       {/* TÍNH NĂNG — không thẻ, không icon, viền trên butter */}
       <section className="mt-12">
-        <h2 className="text-2xl">Vì sao học với PolskiMon</h2>
+        <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
+          Vì sao học ở đây dễ vào?
+        </p>
+        <h2 className="mt-2 text-2xl">
+          Giải thích bằng tiếng Việt, luyện đúng kiểu người Việt cần
+        </h2>
         <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f) => (
             <div key={f.t} className="border-t-2 border-butter pt-4">
@@ -401,10 +474,17 @@ export default function Landing({
 
       {/* FAQ — 2 cột, <details> */}
       <section className="mt-12">
-        <h2 className="text-2xl">Hỏi nhanh đáp gọn</h2>
+        <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
+          Hỏi đáp
+        </p>
+        <h2 className="mt-2 text-2xl">Câu hỏi thường gặp</h2>
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-charcoal">
+          Mấy điều người mới hay hỏi trước khi bắt đầu. Còn thắc mắc thì cứ vào học
+          thử bài 1 — miễn phí, không cần đăng ký.
+        </p>
         <div className="mt-5 grid gap-x-8 gap-y-4 md:grid-cols-2">
           {FAQS.map((f) => (
-            <details key={f.q} className="rounded-[10px] border border-line bg-white px-5 py-4">
+            <details key={f.q} className="rounded-[10px] border border-line bg-card px-5 py-4">
               <summary className="cursor-pointer text-[15px] font-bold">{f.q}</summary>
               <p className="mt-2 text-[15px] leading-relaxed text-charcoal">{f.a}</p>
             </details>
@@ -412,17 +492,20 @@ export default function Landing({
         </div>
       </section>
 
-      {/* CTA CUỐI — dải forest */}
-      <section className="mt-12 rounded-[10px] bg-forest px-6 py-10 text-center text-white">
-        <h2 className="text-3xl text-white">Vào học thôi</h2>
-        <p className="mt-2 text-white/85">
-          10 phút mỗi ngày là đủ. Mon đợi bạn ở Bài 1.
-        </p>
+      {/* CTA CUỐI — dải forest, chữ trái + nút phải */}
+      <section className="mt-12 flex flex-col items-start justify-between gap-6 rounded-[10px] bg-forest px-6 py-10 text-white sm:flex-row sm:items-center sm:px-10">
+        <div>
+          <h2 className="text-3xl text-white">Vào học thôi</h2>
+          <p className="mt-2 text-white/85">
+            Bài 1 đang chờ: {LESSONS[0].title.toLowerCase()} — {LESSONS[0].words.length}{" "}
+            từ đầu tiên, học xong dùng được ngay.
+          </p>
+        </div>
         <button
           onClick={onStart}
-          className="mt-5 rounded-[10px] bg-white px-6 py-3 font-bold text-forest transition hover:opacity-90"
+          className="shrink-0 rounded-[10px] bg-white px-6 py-3 font-bold text-forest transition hover:opacity-90"
         >
-          Học Bài 1 miễn phí
+          Bắt đầu học
         </button>
       </section>
     </div>

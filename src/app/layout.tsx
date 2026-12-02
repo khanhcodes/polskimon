@@ -26,11 +26,11 @@ import "@fontsource/jetbrains-mono/700.css";
 export const metadata: Metadata = {
   title: "PolskiMon — Học tiếng Ba Lan từ con số 0",
   description:
-    "Học tiếng Ba Lan từ con số 0, cho người Việt. 3 bài đầu: chào hỏi, số đếm, gia đình — từ vựng, flashcard, kiểm tra và phát âm.",
+    "Học tiếng Ba Lan từ con số 0, cho người Việt. 8 bài học, 128 từ, 3 bài tổng kết — từ vựng, flashcard, kiểm tra và phát âm.",
   openGraph: {
     title: "PolskiMon — Học tiếng Ba Lan từ con số 0",
     description:
-      "Học tiếng Ba Lan từ con số 0, cho người Việt. 3 bài đầu, flashcard, quiz và phát âm.",
+      "Học tiếng Ba Lan từ con số 0, cho người Việt. 8 bài học, flashcard, quiz và phát âm.",
     type: "website",
   },
 };

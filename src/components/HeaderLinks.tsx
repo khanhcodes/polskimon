@@ -1,39 +1,109 @@
-// PolskiMon — link tác giả + Donate me trong header.
-// Tác giả: chữ "made by K" (không dùng icon người nữa — user nói icon người
-// dễ bị hiểu nhầm là nút tài khoản). Link tới portfolio khanhcodes.github.io.
-// Donate: PayPal donations URL với business email kaitngkhanh@gmail.com (không dùng paypal.me).
+// PolskiMon — link tác giả "Made by K" + Donate me, khớp artifact 1-1.
+// Artifact: "Made by K" (M hoa, K hoa) là link text trơn — KHÔNG border,
+// KHÔNG background, KHÔNG icon; font Be Vietnam Pro 14px, màu dim #525650,
+// hover đỏ accent #c8463b.
+// - Landing header: text-sm font-medium, px-2 py-2 (sm:px-3).
+// - Sidebar: hàng full-width ở CUỐI sidebar, px-3 py-2.5, hover nền paper.
+// - Mobile top bar: text-sm font-semibold (kế thừa), p-1.
+// Donate: https://www.paypal.com/donate/?business=kaitngkhanh@gmail.com
+// (không dùng cgi-bin/webscr). Landing: tim + chữ accent, ẩn chữ dưới sm.
+// Sidebar: hàng full-width. Mobile: chỉ icon tim.
+
 import { Heart } from "lucide-react";
 
 export const AUTHOR_URL = "https://khanhcodes.github.io/";
 export const DONATE_URL =
-  "https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=kaitngkhanh@gmail.com&currency_code=USD";
+  "https://www.paypal.com/donate/?business=kaitngkhanh@gmail.com";
 
-export function AuthorIconLink() {
+const MADE_BY_K = "Made by K";
+const MADE_BY_K_ARIA = "Made by K — trang portfolio của Kaitlyn Nguyen";
+
+export function MadeByKLanding() {
   return (
     <a
       href={AUTHOR_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Made by K — trang portfolio của Kaitlyn Nguyen"
-      title="Made by K — trang portfolio của Kaitlyn Nguyen"
-      className="flex h-11 shrink-0 items-center justify-center rounded-[10px] border-2 border-forest px-3 text-[13px] font-bold text-forest transition hover:bg-forest hover:text-white"
+      aria-label={MADE_BY_K_ARIA}
+      className="inline-flex items-center rounded-[10px] px-2 py-2 text-sm font-medium text-charcoal transition hover:text-polred sm:px-3"
     >
-      made by K
+      {MADE_BY_K}
     </a>
   );
 }
 
-export function DonateLink({ className = "" }: { className?: string }) {
+export function MadeByKSidebar() {
+  return (
+    <a
+      href={AUTHOR_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={MADE_BY_K_ARIA}
+      className="mb-1 flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium text-charcoal transition hover:bg-paper hover:text-ink"
+    >
+      {MADE_BY_K}
+    </a>
+  );
+}
+
+export function MadeByKMobile() {
+  return (
+    <a
+      href={AUTHOR_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={MADE_BY_K_ARIA}
+      className="inline-flex items-center rounded-[10px] p-1 text-charcoal transition hover:text-polred"
+    >
+      {MADE_BY_K}
+    </a>
+  );
+}
+
+export function DonateLinkLanding() {
   return (
     <a
       href={DONATE_URL}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Donate me — ủng hộ qua PayPal"
-      title="Donate me — ủng hộ qua PayPal"
-      className={`flex items-center justify-center gap-2 rounded-[10px] border border-line bg-white px-4 py-2.5 text-[14px] font-bold text-ink transition hover:border-polred hover:text-polred ${className}`}
+      className="inline-flex items-center gap-1.5 rounded-[10px] px-2 py-2 text-sm font-medium text-polred transition hover:text-[#b03d32] sm:px-3"
     >
-      <Heart size={16} className="shrink-0 text-polred" /> Donate me
+      <Heart size={16} aria-hidden="true" />
+      <span className="hidden sm:inline">Donate me</span>
     </a>
   );
 }
+
+export function DonateLinkSidebar() {
+  return (
+    <a
+      href={DONATE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Donate me — ủng hộ qua PayPal"
+      className="mb-1 flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium text-polred transition hover:bg-paper"
+    >
+      <Heart size={16} aria-hidden="true" />
+      Donate me
+    </a>
+  );
+}
+
+export function DonateLinkMobile() {
+  return (
+    <a
+      href={DONATE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Donate me — ủng hộ qua PayPal"
+      className="inline-flex items-center rounded-[10px] p-1 text-polred transition hover:text-[#b03d32]"
+    >
+      <Heart size={16} aria-hidden="true" />
+    </a>
+  );
+}
+
+// Tên cũ giữ lại để không vỡ import — trỏ về bản landing.
+export const AuthorIconLink = MadeByKLanding;
+export const DonateLink = DonateLinkLanding;

@@ -9,14 +9,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#F7F5F0",
-        ink: "#202522",
-        charcoal: "#525650",
-        line: "#E7E4DC",
-        polred: "#C8463B",
-        sage: "#A5B49D",
-        butter: "#E8DDAE",
-        forest: "#263B32",
+        // Màu là biến CSS (globals.css) — dark mode theo prefers-color-scheme
+        // đổi giá trị biến là đổi cả app, kể cả các class bg-*/text-*/border-*.
+        paper: "var(--paper)",
+        card: "var(--card)",
+        ink: "var(--ink)",
+        charcoal: "var(--charcoal)",
+        line: "var(--line)",
+        polred: "var(--red)",
+        sage: "var(--sage)",
+        butter: "var(--butter)",
+        forest: "var(--forest)",
       },
       fontFamily: {
         sans: ['"Be Vietnam Pro"', "system-ui", "sans-serif"],

@@ -1,22 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Volume2, Check, X } from "lucide-react";
 import Landing from "@/components/Landing";
 import Dashboard from "@/components/Dashboard";
 import LessonView from "@/components/LessonView";
 import Pronunciation from "@/components/Pronunciation";
 import { Sidebar, MobileTopBar, MobileBottomNav, type Section } from "@/components/Sidebar";
 import { BrandMark } from "@/components/BrandMark";
-import { LESSONS, TOTAL_WORDS, PATH, pathEntryId, checkpointById } from "@/lib/data";
-import { speak } from "@/lib/speech";
+import { PathList } from "@/components/PathList";
+import { LESSONS, TOTAL_WORDS, CHECKPOINTS, PATH, pathEntryId, checkpointById } from "@/lib/data";
 import CheckpointView from "@/components/CheckpointView";
-import { AuthorIconLink, DonateLink } from "@/components/HeaderLinks";
+import { Flashcard } from "@/components/Flashcard";
+import { MadeByKLanding, DonateLinkLanding } from "@/components/HeaderLinks";
 import {
   emptyProgress,
   loadProgress,
   saveProgress,
   touchStreak,
+  reviewCard,
+  isCardDue,
   type Progress,
 } from "@/lib/progress";
 
@@ -92,18 +94,25 @@ export default function Home() {
     window.scrollTo({ top: 0 });
   }, []);
 
+  // Đánh giá thẻ Leitner: "Đã thuộc" +2 XP chỉ khi thẻ đến hạn,
+  // "Chưa thuộc" về box 0, ôn lại sau 10 phút.
   const markLearned = useCallback(
     (wordId: string) => {
-      update((p) => {
-        if (p.learned[wordId]) return p;
-        return touchStreak({ ...p, xp: p.xp + 2, learned: { ...p.learned, [wordId]: true } });
-      });
+      update((p) => reviewCard(p, wordId, true).progress);
     },
     [update],
   );
 
-  // Quy tắc XP như artifact: qua lần đầu +50; qua lại mà điểm cao hơn lần
-  // trước +10; mỗi câu đúng +10. Áp dụng chung cho bài học và bài tổng kết.
+  const markUnknown = useCallback(
+    (wordId: string) => {
+      update((p) => reviewCard(p, wordId, false).progress);
+    },
+    [update],
+  );
+
+  // Quy tắc XP quiz như artifact: qua lần đầu +50; qua lại mà điểm cao hơn
+  // lần trước +10; KHÔNG cộng theo câu đúng. Áp dụng chung cho bài học
+  // và bài tổng kết.
   const quizDone = useCallback(
     (itemId: number | string, scorePct: number, correct: number) => {
       update((p) => {
@@ -111,13 +120,16 @@ export default function Home() {
         const prevPassed = p.completed.includes(itemId);
         const prevBest = p.bestScore[itemId] ?? 0;
         const improved = passed && prevPassed && scorePct > prevBest;
-        const xpGain =
-          correct * 10 + (passed && !prevPassed ? 50 : improved ? 10 : 0);
+        const xpGain = passed && !prevPassed ? 50 : improved ? 10 : 0;
         const next: Progress = touchStreak({
           ...p,
           xp: p.xp + xpGain,
           quizzesTaken: p.quizzesTaken + 1,
           bestScore: { ...p.bestScore, [itemId]: Math.max(prevBest, scorePct) },
+          bestCorrect: {
+            ...p.bestCorrect,
+            [itemId]: Math.max(p.bestCorrect?.[itemId] ?? 0, correct),
+          },
           completed:
             passed && !prevPassed ? [...p.completed, itemId] : p.completed,
         });
@@ -132,20 +144,19 @@ export default function Home() {
     ? checkpointById(activeCheckpoint)
     : undefined;
 
-  // --- Ôn thẻ toàn bộ (review) ---
+  // --- Ôn thẻ toàn bộ (review) — CHỈ thẻ đến hạn theo Leitner ---
   const reviewQueue = useMemo(
     () =>
-      LESSONS.flatMap((l) => l.words).filter((w) => !progress.learned[w.id]),
-    [progress.learned],
+      LESSONS.flatMap((l) => l.words).filter((w) => isCardDue(progress, w.id)),
+    [progress],
   );
   const [reviewIdx, setReviewIdx] = useState(0);
-  const [reviewFlipped, setReviewFlipped] = useState(false);
   const reviewWord = reviewQueue[Math.min(reviewIdx, Math.max(reviewQueue.length - 1, 0))];
 
   function reviewAnswer(known: boolean) {
     if (!reviewWord) return;
     if (known) markLearned(reviewWord.id);
-    setReviewFlipped(false);
+    else markUnknown(reviewWord.id);
     setReviewIdx((v) => Math.min(v + 1, reviewQueue.length));
   }
 
@@ -154,15 +165,13 @@ export default function Home() {
       {view === "landing" ? (
         <div className="mx-auto max-w-app px-4 pb-16 sm:px-6">
           <header className="flex items-center justify-between gap-3 py-5">
-            <BrandMark size={46} onHome={goLanding} />
-            <div className="flex items-center gap-2">
-              <AuthorIconLink />
-              <span className="hidden sm:block">
-                <DonateLink />
-              </span>
+            <BrandMark size={46} wordmarkSize={28} onHome={goLanding} />
+            <div className="flex items-center gap-1">
+              <MadeByKLanding />
+              <DonateLinkLanding />
               <button
                 onClick={goApp}
-                className="rounded-[10px] border-2 border-forest px-4 py-2.5 text-[14px] font-bold text-forest transition hover:bg-forest hover:text-white"
+                className="rounded-[10px] border border-forest px-4 py-2.5 text-sm font-semibold text-forest transition hover:bg-[#eef2ec]"
               >
                 Vào học
               </button>
@@ -175,16 +184,17 @@ export default function Home() {
             progress={progress}
           />
           <footer className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-            <BrandMark size={30} onHome={goLanding} />
+            <BrandMark size={30} withText={false} onHome={goLanding} />
             <p className="text-[13px] text-charcoal">
-              PolskiMon — học tiếng Ba Lan cho người Việt · Lộ trình A0 → A1 · 128 từ
-              trong 8 bài · 3 bài tổng kết
+              PolskiMon — học tiếng Ba Lan cho người Việt · Lộ trình A0 → A1 ·{" "}
+              {TOTAL_WORDS} từ trong {LESSONS.length} bài và {CHECKPOINTS.length} bài
+              tổng kết
             </p>
           </footer>
         </div>
       ) : (
         <>
-          <MobileTopBar onHome={goLanding} />
+          <MobileTopBar onHome={goLanding} progress={progress} />
           <Sidebar
             section={section}
             onSection={(s) => {
@@ -195,7 +205,33 @@ export default function Home() {
             onHome={goLanding}
             progress={progress}
           />
-          <main className="mx-auto max-w-app px-4 pb-24 pt-6 sm:px-6 md:pb-12 md:pl-[17rem] md:pr-6">
+          <main className="mx-auto max-w-app px-4 pb-24 pt-6 sm:px-6 lg:pb-12 lg:pl-60 lg:pr-6">
+            {section === "path" && !lesson && !checkpoint && (
+              <div className="fade-up">
+                <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
+                  Lộ trình A0 → A1
+                </p>
+                <h1 className="mt-2 text-3xl sm:text-4xl">
+                  Học tiếng Ba Lan, bắt đầu từ con số 0.
+                </h1>
+                <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-charcoal">
+                  Mỗi bài có từ vựng kèm cách đọc, audio phát âm, thẻ ghi nhớ ôn ngắt
+                  quãng và bài kiểm tra đạt 60% để mở mục tiếp theo. Sau mỗi 3 bài là
+                  một bài tổng kết đặt câu &amp; thử thách khó hơn.
+                </p>
+                <div className="mt-6">
+                  <PathList
+                    progress={progress}
+                    onOpenLesson={openLesson}
+                    onOpenCheckpoint={openCheckpoint}
+                  />
+                </div>
+                <p className="mt-6 text-[14px] leading-relaxed text-charcoal">
+                  Lộ trình hiện có 8 bài học và 3 bài tổng kết — các bài sau sẽ nối
+                  tiếp vào cùng lộ trình này.
+                </p>
+              </div>
+            )}
             {section === "dashboard" && !lesson && !checkpoint && (
               <Dashboard
                 progress={progress}
@@ -204,7 +240,6 @@ export default function Home() {
                 onReview={() => {
                   setSection("review");
                   setReviewIdx(0);
-                  setReviewFlipped(false);
                 }}
                 onPronunciation={() => setSection("pronunciation")}
               />
@@ -215,6 +250,7 @@ export default function Home() {
                 progress={progress}
                 onBack={() => setActiveLesson(null)}
                 onMarkLearned={markLearned}
+                onMarkUnknown={markUnknown}
                 onQuizDone={quizDone}
               />
             )}
@@ -230,81 +266,33 @@ export default function Home() {
             {section === "review" && (
               <div className="fade-up mx-auto max-w-xl">
                 <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
-                  Ôn thẻ · Toàn bộ
+                  Ôn lặp lại ngắt quãng
                 </p>
-                <h1 className="mt-2 text-3xl">Ôn từ chưa thuộc</h1>
-                <p className="mt-2 text-[15px] text-charcoal">
-                  Còn {reviewQueue.length}/{TOTAL_WORDS} từ chưa thuộc. Chỉ 2 lựa chọn:{" "}
-                  <strong>Đã thuộc</strong> hoặc <strong>Chưa thuộc</strong>.
+                <h1 className="mt-2 text-3xl">Ôn thẻ hôm nay</h1>
+                <p className="mt-2 text-[15px] leading-relaxed text-charcoal">
+                  Bấm “Chưa thuộc” thì thẻ quay lại sau 10 phút. Bấm “Đã thuộc” thì
+                  thẻ được lùi lịch xa dần tới 15 ngày và bạn được +2 XP. Tổng số lượt
+                  ôn đã lưu: {progress.reviews ?? 0}.
                 </p>
                 {reviewQueue.length === 0 || reviewIdx >= reviewQueue.length ? (
-                  <div className="mt-6 rounded-[10px] border border-line bg-white p-8 text-center">
-                    <p className="font-polish text-3xl">Bạn thuộc hết rồi!</p>
+                  <div className="mt-6 rounded-[10px] border border-line bg-card p-8 text-center">
+                    <p className="font-polish text-3xl">Bạn đã ôn hết rồi. Làm tốt lắm.</p>
                     <p className="mt-2 text-charcoal">
-                      Tuyệt vời — {TOTAL_WORDS}/{TOTAL_WORDS} từ đã thuộc. Học thêm bài mới hoặc làm lại quiz để
-                      giữ chuỗi ngày học nhé.
+                      Chưa có thẻ nào đến hạn ôn. Học từ mới trong các bài học, thẻ sẽ
+                      tự vào lịch ôn lặp lại ngắt quãng.
                     </p>
-                    <button
-                      onClick={() => setSection("dashboard")}
-                      className="mt-4 rounded-[10px] bg-polred px-5 py-3 font-bold text-white"
-                    >
-                      Về tổng quan
-                    </button>
                   </div>
                 ) : (
                   reviewWord && (
-                    <>
-                      <p className="mt-6 text-center font-mono text-[13px] font-bold text-charcoal">
-                        Thẻ {Math.min(reviewIdx + 1, reviewQueue.length)}/{reviewQueue.length}
-                      </p>
-                      <div
-                        className="flip-scene mt-3 cursor-pointer"
-                        onClick={() => setReviewFlipped((f) => !f)}
-                      >
-                        <div
-                          className={`flip-inner relative h-64 w-full ${reviewFlipped ? "flipped" : ""}`}
-                        >
-                          <div className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-[10px] border border-line bg-white p-6 text-center">
-                            <p className="font-polish text-4xl">{reviewWord.pl}</p>
-                            <p className="mt-3 font-mono text-[13px] text-charcoal">
-                              Đọc: {reviewWord.pron}
-                            </p>
-                            <p className="mt-4 text-[13px] text-charcoal">
-                              Bấm vào thẻ để lật xem nghĩa
-                            </p>
-                          </div>
-                          <div className="flip-face flip-back absolute inset-0 flex flex-col items-center justify-center rounded-[10px] bg-forest p-6 text-center text-white">
-                            <p className="text-2xl font-bold">{reviewWord.vi}</p>
-                            <p className="font-polish mt-2 text-[16px] italic text-butter">
-                              {reviewWord.ex}
-                            </p>
-                            <p className="mt-1 text-[14px] text-white/80">{reviewWord.exVi}</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mt-3 flex justify-center">
-                        <button
-                          onClick={() => speak(reviewWord.pl)}
-                          className="flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[14px] font-bold"
-                        >
-                          <Volume2 size={15} /> Nghe lại
-                        </button>
-                      </div>
-                      <div className="mt-4 grid grid-cols-2 gap-3">
-                        <button
-                          onClick={() => reviewAnswer(false)}
-                          className="flex items-center justify-center gap-2 rounded-[10px] border-2 border-line bg-white px-4 py-3.5 font-bold transition hover:border-polred hover:text-polred"
-                        >
-                          <X size={18} /> Chưa thuộc
-                        </button>
-                        <button
-                          onClick={() => reviewAnswer(true)}
-                          className="flex items-center justify-center gap-2 rounded-[10px] bg-forest px-4 py-3.5 font-bold text-white transition hover:opacity-90"
-                        >
-                          <Check size={18} /> Đã thuộc · +2 XP
-                        </button>
-                      </div>
-                    </>
+                    <div className="mt-6">
+                      <Flashcard
+                        key={`${reviewWord.id}-${reviewIdx}`}
+                        word={reviewWord}
+                        index={reviewIdx}
+                        total={reviewQueue.length}
+                        onAnswer={reviewAnswer}
+                      />
+                    </div>
                   )
                 )}
               </div>

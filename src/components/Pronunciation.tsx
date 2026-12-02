@@ -2,24 +2,24 @@ import { Volume2 } from "lucide-react";
 import { SOUNDS } from "@/lib/data";
 import { speak } from "@/lib/speech";
 
+// Tab Phát âm — nguyên văn artifact: eyebrow "Bảng chữ cái & phát âm",
+// H1 "Những âm người Việt hay sai nhất", intro + 16 âm + mẹo chung ở cuối.
 export default function Pronunciation() {
   return (
     <div className="fade-up">
       <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
-        Phát âm · 16 âm đặc biệt
+        Bảng chữ cái &amp; phát âm
       </p>
-      <h1 className="mt-2 text-3xl sm:text-4xl">Bảng chữ cái &amp; phát âm</h1>
+      <h1 className="mt-2 text-3xl sm:text-4xl">Những âm người Việt hay sai nhất</h1>
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-charcoal">
-        Tiếng Ba Lan có những âm tiếng Việt không có. Học từng âm một, nghe ví dụ và
-        đối chiếu với mẹo cho người Việt. Nhớ cặp dễ nhầm:{" "}
-        <span className="font-polish text-ink">sz vs ś, cz vs ć, ż vs ź, rz vs ż</span> —{" "}
-        <span className="font-bold text-ink">âm cứng và âm mềm là hai thế giới khác nhau.</span>
+        Tiếng Ba Lan dùng bảng chữ cái Latinh cộng các ký tự đặc biệt. 16 âm dưới
+        đây là những âm cần luyện kỹ — bấm nghe từng ví dụ và đọc theo.
       </p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SOUNDS.map((s) => (
           <article
             key={s.char}
-            className="rounded-[10px] border border-line bg-white p-5"
+            className="rounded-[10px] border border-line bg-card p-5"
           >
             <div className="flex items-start justify-between">
               <span className="font-polish text-4xl text-polred">{s.char}</span>
@@ -31,8 +31,7 @@ export default function Pronunciation() {
                 <Volume2 size={17} />
               </button>
             </div>
-            <p className="mt-2 text-[15px] font-bold">{s.name}</p>
-            <p className="mt-1 text-[14px] leading-relaxed text-charcoal">{s.tip}</p>
+            <p className="mt-2 text-[14px] leading-relaxed text-charcoal">{s.tip}</p>
             <p className="mt-3 border-t border-line pt-3 text-[14px]">
               <span className="font-polish font-bold">{s.example}</span>
               <span className="text-charcoal"> — {s.exampleVi}</span>
@@ -40,25 +39,11 @@ export default function Pronunciation() {
           </article>
         ))}
       </div>
-      <div className="mt-6 rounded-[10px] bg-butter/60 p-5">
-        <h2 className="text-lg">Mẹo nhanh cho người Việt</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] leading-relaxed text-charcoal">
-          <li>
-            <strong>ą / ę</strong> là âm mũi — hơi thở đi qua mũi, giống “om / en” nhưng
-            mũi hơn.
-          </li>
-          <li>
-            <strong>ł</strong> đọc như “u”, không phải “l” — “mały” nghe như “mau-i”.
-          </li>
-          <li>
-            <strong>ó</strong> đọc y hệt “u”; <strong>rz</strong> đọc y hệt “ż”;{" "}
-            <strong>ch</strong> đọc y hệt “h”.
-          </li>
-          <li>
-            <strong>si / ci</strong> trước nguyên âm sẽ mềm thành ś / ć: siostra → “śô-xtra”.
-          </li>
-        </ul>
-      </div>
+      <p className="mt-6 max-w-2xl text-[14px] leading-relaxed text-charcoal">
+        Mẹo chung: trọng âm tiếng Ba Lan hầu như luôn rơi vào âm tiết áp chót. Phần
+        “Đọc” trong bài học chỉ là cách đọc gần đúng cho người Việt — hãy nghe audio
+        để bắt chước âm chuẩn.
+      </p>
     </div>
   );
 }
