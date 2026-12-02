@@ -1,8 +1,11 @@
 # PolskiMon — Học tiếng Ba Lan từ con số 0
 
 Web app học tiếng Ba Lan cho người Việt, bắt đầu từ con số 0 (A0 → A1).
-Giao diện tiếng Việt. MVP hiện có **3 bài học đầu** (45 từ/cụm từ), landing page
-tương tác, dashboard, flashcard, quiz và tab phát âm.
+Giao diện tiếng Việt. Hiện có **8 bài học** (128 từ/cụm từ) **+ 3 bài tổng kết**
+(checkpoint, 10 bài tập khó hơn mỗi bài: đặt câu, điền dạng đúng, chọn câu
+đúng ngữ pháp), landing page tương tác, dashboard, flashcard, quiz và tab
+phát âm. Lộ trình (PATH): Bài 1, 2, 3, Tổng kết 1, Bài 4, 5, 6, Tổng kết 2,
+Bài 7, 8, Tổng kết cuối — đạt 60% mới mở mục tiếp theo.
 
 > **Đây là MVP, chưa có backend.** Tiến độ (XP, chuỗi ngày, từ đã thuộc, điểm
 > quiz) lưu trên trình duyệt của người dùng (localStorage). Chưa có đăng nhập,
@@ -45,15 +48,18 @@ src/
     page.tsx       # shell: landing <-> app, điều hướng, tiến độ localStorage
     globals.css    # design tokens
   lib/
-    data.ts        # 3 bài học (45 từ), 16 âm đặc biệt, FAQ
+    data.ts        # 8 bài học (128 từ), 3 bài tổng kết (30 bài tập), PATH lộ trình, 16 âm đặc biệt, FAQ
     speech.ts      # Web Speech API giọng pl-PL (giọng máy, không phải thu người thật)
     progress.ts    # XP / streak / localStorage
   components/
     BrandMark.tsx  # logo PolskiMon (bấm vào → landing page)
+    HeaderLinks.tsx # link tác giả (chỉ icon người → khanhcodes.github.io) + Donate me (PayPal)
     Sidebar.tsx    # sidebar desktop + bottom nav mobile
-    Landing.tsx    # landing tương tác: nghe thử, mini quiz 3 câu, lộ trình
+    Landing.tsx    # landing tương tác: nghe thử, mini quiz 3 câu, lộ trình 11 mục
     Dashboard.tsx  # tổng quan editorial, tiếp tục học, gợi ý, hoạt động 7 ngày
-    LessonView.tsx # từ vựng + flashcard (2 lựa chọn) + quiz 10 câu
+    LessonView.tsx # từ vựng + hội thoại + flashcard (2 lựa chọn) + quiz 10 câu
+    LessonVisual.tsx # hình "Nhìn & nhớ": đồng hồ, thực đơn, sơ đồ chỉ đường, sơ đồ căn hộ, cơ thể
+    CheckpointView.tsx # bài tổng kết: đặt câu, điền dạng đúng, chọn câu đúng
     Pronunciation.tsx
     WarsawHero.tsx # ảnh raster phố cổ Warsaw (public/warsaw-banner.png)
 public/
@@ -79,14 +85,24 @@ public/
   buổi học hôm nay”).
 - Logo: bấm vào logo/tên **PolskiMon.** luôn về landing page. Mở app mặc định
   là landing.
-- Quiz: 10 câu/bài, đạt **60%** mới qua bài (+50 XP) và mở khóa bài tiếp theo.
-  Câu đúng +10 XP, flashcard Đã thuộc +2 XP, 200 XP = 1 cấp.
+- Quiz: 10 câu/bài, đạt **60%** mới qua bài và mở khóa mục tiếp theo trong
+  lộ trình. Câu đúng +10 XP, flashcard Đã thuộc +2 XP, qua bài lần đầu +50 XP
+  (qua lại mà điểm cao hơn +10 XP), 200 XP = 1 cấp.
+- Header: icon tác giả (chỉ icon người, không chữ) → https://khanhcodes.github.io/
+  (tab mới); nút **Donate me** → PayPal donations với business email
+  kaitngkhanh@gmail.com (tab mới).
+- Bài tổng kết: 10 bài tập (4 đặt câu ghép từ, 3 điền dạng đúng, 3 chọn câu
+  đúng kèm giải thích); điền thiếu dấu Ba Lan vẫn tính đúng nhưng hiện đáp án
+  chuẩn có dấu.
 
-## Nội dung 3 bài
+## Nội dung 8 bài + 3 bài tổng kết
 
-- **Bài 1 — Chào hỏi & giới thiệu (A0):** Dzień dobry, Cześć, Dziękuję…
-- **Bài 2 — Số đếm & hỏi giá, tuổi (A1):** jeden–sto, Ile to kosztuje?…
-- **Bài 3 — Gia đình (A1):** mama, tata, siostra, brat, babcia…
+- **Bài 1 — Chào hỏi & giới thiệu (A0)** · **Bài 2 — Số đếm & hỏi giá, tuổi (A1)**
+  · **Bài 3 — Gia đình (A1)** · **Tổng kết 1** (sau Bài 3)
+- **Bài 4 — Thời gian & một ngày của bạn (A1)** · **Bài 5 — Ăn uống & đi chợ (A1)**
+  · **Bài 6 — Đi lại & hỏi đường (A1)** · **Tổng kết 2** (sau Bài 6)
+- **Bài 7 — Nhà cửa & nơi ở (A1)** · **Bài 8 — Sức khoẻ & đi khám (A1)**
+  · **Tổng kết cuối** (sau Bài 8)
 
 ## Lộ trình tiếp theo (chưa làm)
 

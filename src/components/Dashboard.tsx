@@ -1,18 +1,20 @@
 import { useMemo } from "react";
 import { ArrowRight, Flame, Star, Target, Lightbulb, Clock } from "lucide-react";
 import WarsawHero from "./WarsawHero";
-import { LESSONS, TOTAL_WORDS } from "@/lib/data";
+import { LESSONS, TOTAL_WORDS, PATH, pathEntryId, pathTitle, pathSubtitle, checkpointById } from "@/lib/data";
 import type { Progress } from "@/lib/progress";
 import { levelFor, xpIntoLevel } from "@/lib/progress";
 
 export default function Dashboard({
   progress,
   onOpenLesson,
+  onOpenCheckpoint,
   onReview,
   onPronunciation,
 }: {
   progress: Progress;
   onOpenLesson: (id: number) => void;
+  onOpenCheckpoint: (id: string) => void;
   onReview: () => void;
   onPronunciation: () => void;
 }) {
@@ -20,14 +22,26 @@ export default function Dashboard({
   const learnedCount = Object.keys(progress.learned).length;
   const dueCount = TOTAL_WORDS - learnedCount;
 
-  const nextLesson = useMemo(() => {
+  // Mục tiếp theo trong lộ trình (bài học hoặc bài tổng kết chưa qua).
+  const nextEntry = useMemo(() => {
     const done = new Set(progress.completed);
-    return LESSONS.find((l) => !done.has(l.id)) ?? LESSONS[LESSONS.length - 1];
+    return PATH.find((e) => !done.has(pathEntryId(e))) ?? PATH[PATH.length - 1];
   }, [progress.completed]);
+  const nextLesson =
+    nextEntry.kind === "lesson"
+      ? LESSONS.find((l) => l.id === nextEntry.id)
+      : undefined;
+  const nextCheckpoint =
+    nextEntry.kind === "checkpoint" ? checkpointById(nextEntry.id) : undefined;
+  const nextIsLesson = nextEntry.kind === "lesson" && nextLesson !== undefined;
 
   const unlocked = useMemo(() => {
-    const set = new Set<number>([1]);
-    progress.completed.forEach((id) => set.add(id + 1));
+    const set = new Set<number | string>();
+    PATH.forEach((entry, i) => {
+      if (i === 0 || progress.completed.includes(pathEntryId(PATH[i - 1]))) {
+        set.add(pathEntryId(entry));
+      }
+    });
     return set;
   }, [progress.completed]);
 
@@ -39,8 +53,8 @@ export default function Dashboard({
       return `Bài ${weak.id} (${weak.title}) bạn mới đạt ${progress.bestScore[weak.id]}% — dành 8 phút ôn lại từ vựng bài này hôm nay nhé.`;
     if (progress.completed.length === 0)
       return "Bạn mới bắt đầu — học Bài 1 hôm nay, chỉ cần nhớ 5 từ đầu tiên là đã thắng ngày hôm nay rồi.";
-    return `Bạn đã thuộc ${learnedCount}/${TOTAL_WORDS} từ. Tiếp tục Bài ${nextLesson.id} để giữ chuỗi ${progress.streak} ngày.`;
-  }, [progress, learnedCount, nextLesson]);
+    return `Bạn đã thuộc ${learnedCount}/${TOTAL_WORDS} từ. Tiếp tục ${pathTitle(nextEntry)} để giữ chuỗi ${progress.streak} ngày.`;
+  }, [progress, learnedCount, nextEntry]);
 
   const weekDays = useMemo(() => {
     const out: { label: string; mins: number }[] = [];
@@ -78,24 +92,35 @@ export default function Dashboard({
         <div>
           <section className="rounded-[10px] border border-line bg-forest p-6 text-white sm:p-7">
             <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-butter">
-              Tiếp tục học · Bài {nextLesson.id}
+              {nextIsLesson
+                ? `Tiếp tục học · Bài ${nextLesson!.id}`
+                : "Tiếp tục học · Bài tổng kết"}
             </p>
-            <h2 className="mt-2 text-2xl text-white sm:text-[28px]">{nextLesson.title}</h2>
+            <h2 className="mt-2 text-2xl text-white sm:text-[28px]">
+              {nextIsLesson ? nextLesson!.title : nextCheckpoint!.title}
+            </h2>
             <p className="font-polish mt-1 text-[16px] italic text-butter">
-              {nextLesson.subtitlePl}
+              {nextIsLesson ? nextLesson!.subtitlePl : nextCheckpoint!.titlePl}
             </p>
             <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/85">
-              {nextLesson.objective}
+              {nextIsLesson ? nextLesson!.objective : nextCheckpoint!.intro}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
-                onClick={() => onOpenLesson(nextLesson.id)}
+                onClick={() =>
+                  nextIsLesson
+                    ? onOpenLesson(nextLesson!.id)
+                    : onOpenCheckpoint(nextCheckpoint!.id)
+                }
                 className="flex items-center gap-2 rounded-[10px] bg-polred px-5 py-3 font-bold text-white transition hover:bg-[#b03d32]"
               >
-                Học tiếp <ArrowRight size={17} />
+                {nextIsLesson ? "Học tiếp" : "Làm bài tổng kết"}{" "}
+                <ArrowRight size={17} />
               </button>
               <span className="font-mono text-[13px] text-white/80">
-                {nextLesson.words.length} từ · Quiz 10 câu · ~15 phút
+                {nextIsLesson
+                  ? `${nextLesson!.words.length} từ · Quiz 10 câu · ~15 phút`
+                  : "10 bài tập · Đạt 60% để qua · ~15 phút"}
               </span>
             </div>
           </section>
@@ -103,14 +128,20 @@ export default function Dashboard({
           <section className="mt-6">
             <h2 className="text-xl">Lộ trình của bạn</h2>
             <div className="mt-3 space-y-3">
-              {LESSONS.map((l) => {
-                const done = progress.completed.includes(l.id);
-                const open = unlocked.has(l.id);
-                const best = progress.bestScore[l.id];
+              {PATH.map((entry, i) => {
+                const id = pathEntryId(entry);
+                const done = progress.completed.includes(id);
+                const open = unlocked.has(id);
+                const best = progress.bestScore[id];
+                const isLesson = entry.kind === "lesson";
                 return (
                   <button
-                    key={l.id}
-                    onClick={() => open && onOpenLesson(l.id)}
+                    key={String(id)}
+                    onClick={() => {
+                      if (!open) return;
+                      if (isLesson) onOpenLesson(entry.id);
+                      else onOpenCheckpoint(entry.id);
+                    }}
                     disabled={!open}
                     className="flex w-full items-center gap-4 rounded-[10px] border border-line bg-white px-5 py-4 text-left transition enabled:hover:border-polred disabled:opacity-60"
                   >
@@ -119,20 +150,26 @@ export default function Dashboard({
                         done ? "bg-forest text-white" : "bg-butter text-ink"
                       }`}
                     >
-                      {done ? <Star size={17} /> : l.id}
+                      {done ? <Star size={17} /> : i + 1}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[16px] font-bold">
-                        Bài {l.id} · {l.title}
+                        {pathTitle(entry)}
                       </span>
                       <span className="font-polish block truncate text-[14px] italic text-charcoal">
-                        {l.subtitlePl}
+                        {pathSubtitle(entry)}
                       </span>
                     </span>
                     <span className="shrink-0 text-right font-mono text-[12px] font-bold text-charcoal">
-                      {l.level}
+                      {isLesson
+                        ? LESSONS.find((l) => l.id === entry.id)?.level
+                        : "Tổng kết"}
                       <br />
-                      {best !== undefined ? `cao nhất ${best}%` : `${l.words.length} từ`}
+                      {best !== undefined
+                        ? `cao nhất ${best}%`
+                        : isLesson
+                          ? `${LESSONS.find((l) => l.id === entry.id)?.words.length ?? 0} từ`
+                          : "10 bài tập"}
                     </span>
                   </button>
                 );
@@ -209,8 +246,8 @@ export default function Dashboard({
               ))}
             </div>
             <p className="mt-2 text-[13px] text-charcoal">
-              Đã làm {progress.quizzesTaken} bài kiểm tra · {progress.completed.length}/3 bài
-              đã qua
+              Đã làm {progress.quizzesTaken} bài kiểm tra · {progress.completed.length}
+              /11 mục đã qua
             </p>
           </div>
         </aside>

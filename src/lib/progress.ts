@@ -5,8 +5,8 @@
 export interface Progress {
   xp: number;
   learned: Record<string, true>; // wordId -> đã thuộc
-  bestScore: Record<number, number>; // lessonId -> % cao nhất
-  completed: number[]; // lessonId đã qua
+  bestScore: Record<string, number>; // lessonId (number) hoặc checkpointId (string) -> % cao nhất
+  completed: (number | string)[]; // lessonId / checkpointId đã qua (đạt ≥60%)
   quizzesTaken: number;
   lastDay: string; // YYYY-MM-DD lần học gần nhất
   streak: number;

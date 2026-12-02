@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Volume2, Check, X, Lock } from "lucide-react";
-import { LESSONS, TOTAL_WORDS, SOUNDS, FAQS } from "@/lib/data";
+import { LESSONS, TOTAL_WORDS, FAQS, PATH, pathEntryId, pathTitle, pathSubtitle, CHECKPOINTS } from "@/lib/data";
 import { speak, supportsSpeech } from "@/lib/speech";
 import type { Progress } from "@/lib/progress";
 
@@ -43,7 +43,7 @@ const FEATURES = [
   },
   {
     t: "Quiz mở khóa",
-    d: "10 câu mỗi bài, đạt 60% mới qua bài và mở bài tiếp theo.",
+    d: "10 câu mỗi bài, đạt 60% mới qua bài và mở mục tiếp theo.",
   },
   {
     t: "16 âm đặc biệt",
@@ -54,10 +54,12 @@ const FEATURES = [
 export default function Landing({
   onStart,
   onOpenLesson,
+  onOpenCheckpoint,
   progress,
 }: {
   onStart: () => void;
   onOpenLesson: (id: number) => void;
+  onOpenCheckpoint: (id: string) => void;
   progress: Progress;
 }) {
   const [miniIdx, setMiniIdx] = useState(0);
@@ -68,8 +70,12 @@ export default function Landing({
 
   const q = MINI_QUIZ[miniIdx];
   const unlocked = useMemo(() => {
-    const set = new Set<number>([1]);
-    progress.completed.forEach((id) => set.add(id + 1));
+    const set = new Set<number | string>();
+    PATH.forEach((entry, i) => {
+      if (i === 0 || progress.completed.includes(pathEntryId(PATH[i - 1]))) {
+        set.add(pathEntryId(entry));
+      }
+    });
     return set;
   }, [progress.completed]);
 
@@ -98,8 +104,9 @@ export default function Landing({
             Học tiếng Ba Lan từ con số 0 — cho người Việt
           </h1>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-charcoal">
-            Chào hỏi, đếm số, nói về gia đình — bằng tiếng Việt, có phát âm, flashcard
-            và kiểm tra. Mỗi ngày chỉ 10 phút, học đến đâu chắc đến đó.
+            Chào hỏi, đếm số, gia đình, thời gian, ăn uống, đi lại, nhà cửa, sức
+            khoẻ — bằng tiếng Việt, có phát âm, flashcard và kiểm tra. Mỗi ngày chỉ
+            10 phút, học đến đâu chắc đến đó.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
@@ -129,13 +136,13 @@ export default function Landing({
               <dt className="text-[12px] font-bold uppercase tracking-wider text-charcoal">
                 Bài học
               </dt>
-              <dd className="mt-1 font-mono text-3xl font-bold">3</dd>
+              <dd className="mt-1 font-mono text-3xl font-bold">{LESSONS.length}</dd>
             </div>
             <div>
               <dt className="text-[12px] font-bold uppercase tracking-wider text-charcoal">
-                Âm đặc biệt
+                Bài tổng kết
               </dt>
-              <dd className="mt-1 font-mono text-3xl font-bold">{SOUNDS.length}</dd>
+              <dd className="mt-1 font-mono text-3xl font-bold">{CHECKPOINTS.length}</dd>
             </div>
           </dl>
           <p className="mt-3 text-[13px] text-charcoal">
@@ -289,30 +296,37 @@ export default function Landing({
 
           {/* Lộ trình — danh sách đánh số 01/02/03 */}
           <div>
-            <h2 className="text-2xl">3 bài đầu, học theo thứ tự</h2>
+            <h2 className="text-2xl">Lộ trình học, theo thứ tự</h2>
             <p className="mt-1 text-charcoal">
-              Qua bài kiểm tra 60% mới mở khóa bài tiếp theo.
+              Mỗi bài: học từ vựng → ôn bằng thẻ ghi nhớ → làm kiểm tra 10 câu, đạt
+              60% thì mở mục tiếp theo. Sau mỗi 3 bài có một bài tổng kết riêng: tự
+              đặt câu, điền dạng đúng của từ và trả lời những câu hỏi khó hơn.
             </p>
             <ol className="mt-4 divide-y divide-line border-y border-line">
-              {LESSONS.map((l) => {
-                const open = unlocked.has(l.id);
-                const done = progress.completed.includes(l.id);
+              {PATH.map((entry, i) => {
+                const id = pathEntryId(entry);
+                const open = unlocked.has(id);
+                const done = progress.completed.includes(id);
                 return (
-                  <li key={l.id}>
+                  <li key={String(id)}>
                     <button
-                      onClick={() => open && onOpenLesson(l.id)}
+                      onClick={() => {
+                        if (!open) return;
+                        if (entry.kind === "lesson") onOpenLesson(entry.id);
+                        else onOpenCheckpoint(entry.id);
+                      }}
                       disabled={!open}
                       className="flex w-full items-center gap-4 py-4 text-left transition enabled:hover:opacity-80 disabled:opacity-60"
                     >
                       <span className="font-mono text-2xl font-bold text-polred">
-                        {String(l.id).padStart(2, "0")}
+                        {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-[16px] font-bold">
-                          Bài {l.id} · {l.title}
+                          {pathTitle(entry)}
                         </span>
                         <span className="font-polish block truncate text-[14px] italic text-charcoal">
-                          {l.subtitlePl} · {l.words.length} từ · Quiz 10 câu
+                          {pathSubtitle(entry)}
                         </span>
                       </span>
                       {done ? (

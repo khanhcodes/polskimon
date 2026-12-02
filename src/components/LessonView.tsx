@@ -12,6 +12,7 @@ import {
 import type { Lesson, Word } from "@/lib/data";
 import { speak } from "@/lib/speech";
 import type { Progress } from "@/lib/progress";
+import LessonVisual from "./LessonVisual";
 
 type Mode = "vocab" | "flash" | "quiz";
 
@@ -187,6 +188,47 @@ export default function LessonView({
       {mode === "vocab" && (
         <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px]">
           <div className="space-y-3">
+            {lesson.visual && <LessonVisual kind={lesson.visual} />}
+            {lesson.dialogue && (
+              <div className="rounded-[10px] border border-line bg-white p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="text-[16px]">Hội thoại mẫu</h3>
+                  <button
+                    onClick={() => {
+                      lesson.dialogue!.forEach((line, i) => {
+                        window.setTimeout(() => speak(line.pl), i * 1600);
+                      });
+                    }}
+                    className="flex items-center gap-2 rounded-[10px] bg-forest px-3 py-2 text-[13px] font-bold text-white transition hover:opacity-90"
+                  >
+                    <Volume2 size={15} /> Nghe cả đoạn
+                  </button>
+                </div>
+                <div className="mt-4 space-y-4">
+                  {lesson.dialogue.map((line, i) => (
+                    <div key={i} className="flex gap-3">
+                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-butter font-mono text-[12px] font-bold">
+                        {line.speaker.slice(0, 1)}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[13px] font-bold text-charcoal">
+                          {line.speaker}
+                        </p>
+                        <p className="font-polish text-[16px] leading-snug">{line.pl}</p>
+                        <p className="text-[14px] text-charcoal">{line.vi}</p>
+                      </div>
+                      <button
+                        onClick={() => speak(line.pl)}
+                        className="h-9 w-9 shrink-0 rounded-full border border-line p-2 transition hover:border-polred hover:text-polred"
+                        aria-label={`Nghe: ${line.pl}`}
+                      >
+                        <Volume2 size={15} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             {lesson.words.map((w) => {
               const known = !!progress.learned[w.id];
               return (
@@ -203,6 +245,15 @@ export default function LessonView({
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
+                      {w.gender && (
+                        <span className="rounded-full bg-butter px-2.5 py-1 text-[12px] font-bold">
+                          {w.gender === "m"
+                            ? "giống đực"
+                            : w.gender === "f"
+                              ? "giống cái"
+                              : "giống trung"}
+                        </span>
+                      )}
                       {known && (
                         <span className="flex items-center gap-1 rounded-full bg-[#EAF0E8] px-2.5 py-1 text-[12px] font-bold text-forest">
                           <Check size={13} /> Đã thuộc
@@ -229,15 +280,35 @@ export default function LessonView({
           <aside className="space-y-4">
             <div className="rounded-[10px] border border-line bg-white p-5">
               <h3 className="text-[16px]">Mục tiêu bài học</h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-charcoal">
-                {lesson.objective}
-              </p>
+              {lesson.objectives ? (
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-[14px] leading-relaxed text-charcoal">
+                  {lesson.objectives.map((o) => (
+                    <li key={o}>{o}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-[14px] leading-relaxed text-charcoal">
+                  {lesson.objective}
+                </p>
+              )}
             </div>
             <div className="rounded-[10px] border border-line bg-white p-5">
-              <h3 className="text-[16px]">Ghi chú ngữ pháp</h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-charcoal">
-                {lesson.grammar}
-              </p>
+              <h3 className="text-[16px]">
+                {lesson.grammarPoints
+                  ? `Ngữ pháp: ${lesson.grammarTitle ?? lesson.grammar}`
+                  : "Ghi chú ngữ pháp"}
+              </h3>
+              {lesson.grammarPoints ? (
+                <ul className="mt-2 list-disc space-y-2 pl-5 text-[14px] leading-relaxed text-charcoal">
+                  {lesson.grammarPoints.map((g) => (
+                    <li key={g}>{g}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-[14px] leading-relaxed text-charcoal">
+                  {lesson.grammar}
+                </p>
+              )}
             </div>
             <button
               onClick={() => {

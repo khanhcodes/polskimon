@@ -8,8 +8,10 @@ import LessonView from "@/components/LessonView";
 import Pronunciation from "@/components/Pronunciation";
 import { Sidebar, MobileTopBar, MobileBottomNav, type Section } from "@/components/Sidebar";
 import { BrandMark } from "@/components/BrandMark";
-import { LESSONS, TOTAL_WORDS } from "@/lib/data";
+import { LESSONS, TOTAL_WORDS, PATH, pathEntryId, checkpointById } from "@/lib/data";
 import { speak } from "@/lib/speech";
+import CheckpointView from "@/components/CheckpointView";
+import { AuthorIconLink, DonateLink } from "@/components/HeaderLinks";
 import {
   emptyProgress,
   loadProgress,
@@ -24,6 +26,7 @@ export default function Home() {
   const [view, setView] = useState<View>("landing");
   const [section, setSection] = useState<Section>("dashboard");
   const [activeLesson, setActiveLesson] = useState<number | null>(null);
+  const [activeCheckpoint, setActiveCheckpoint] = useState<string | null>(null);
   const [progress, setProgress] = useState<Progress>(emptyProgress);
   const [loaded, setLoaded] = useState(false);
 
@@ -40,9 +43,15 @@ export default function Home() {
     });
   }, []);
 
+  // Mở khóa theo PATH (bài học + bài tổng kết xen kẽ): mục đầu mở sẵn, mục sau
+  // chỉ mở khi mục trước đó đã qua (đạt ≥60%).
   const unlocked = useMemo(() => {
-    const set = new Set<number>([1]);
-    progress.completed.forEach((id) => set.add(id + 1));
+    const set = new Set<number | string>();
+    PATH.forEach((entry, i) => {
+      if (i === 0 || progress.completed.includes(pathEntryId(PATH[i - 1]))) {
+        set.add(pathEntryId(entry));
+      }
+    });
     return set;
   }, [progress.completed]);
 
@@ -50,6 +59,19 @@ export default function Home() {
     (id: number) => {
       if (!unlocked.has(id)) return;
       setActiveLesson(id);
+      setActiveCheckpoint(null);
+      setSection("dashboard");
+      setView("app");
+      window.scrollTo({ top: 0 });
+    },
+    [unlocked],
+  );
+
+  const openCheckpoint = useCallback(
+    (id: string) => {
+      if (!unlocked.has(id)) return;
+      setActiveCheckpoint(id);
+      setActiveLesson(null);
       setSection("dashboard");
       setView("app");
       window.scrollTo({ top: 0 });
@@ -61,6 +83,7 @@ export default function Home() {
     setView("app");
     setSection("dashboard");
     setActiveLesson(null);
+    setActiveCheckpoint(null);
     window.scrollTo({ top: 0 });
   }, []);
 
@@ -79,18 +102,24 @@ export default function Home() {
     [update],
   );
 
+  // Quy tắc XP như artifact: qua lần đầu +50; qua lại mà điểm cao hơn lần
+  // trước +10; mỗi câu đúng +10. Áp dụng chung cho bài học và bài tổng kết.
   const quizDone = useCallback(
-    (lessonId: number, scorePct: number, correct: number) => {
+    (itemId: number | string, scorePct: number, correct: number) => {
       update((p) => {
         const passed = scorePct >= 60;
+        const prevPassed = p.completed.includes(itemId);
+        const prevBest = p.bestScore[itemId] ?? 0;
+        const improved = passed && prevPassed && scorePct > prevBest;
+        const xpGain =
+          correct * 10 + (passed && !prevPassed ? 50 : improved ? 10 : 0);
         const next: Progress = touchStreak({
           ...p,
-          xp: p.xp + correct * 10 + (passed ? 50 : 0),
+          xp: p.xp + xpGain,
           quizzesTaken: p.quizzesTaken + 1,
-          bestScore: { ...p.bestScore, [lessonId]: Math.max(p.bestScore[lessonId] ?? 0, scorePct) },
-          completed: passed && !p.completed.includes(lessonId)
-            ? [...p.completed, lessonId]
-            : p.completed,
+          bestScore: { ...p.bestScore, [itemId]: Math.max(prevBest, scorePct) },
+          completed:
+            passed && !prevPassed ? [...p.completed, itemId] : p.completed,
         });
         return next;
       });
@@ -99,6 +128,9 @@ export default function Home() {
   );
 
   const lesson = activeLesson ? LESSONS.find((l) => l.id === activeLesson) : undefined;
+  const checkpoint = activeCheckpoint
+    ? checkpointById(activeCheckpoint)
+    : undefined;
 
   // --- Ôn thẻ toàn bộ (review) ---
   const reviewQueue = useMemo(
@@ -121,25 +153,32 @@ export default function Home() {
     <div className="min-h-screen bg-paper text-ink">
       {view === "landing" ? (
         <div className="mx-auto max-w-app px-4 pb-16 sm:px-6">
-          <header className="flex items-center justify-between py-5">
+          <header className="flex items-center justify-between gap-3 py-5">
             <BrandMark size={46} onHome={goLanding} />
-            <button
-              onClick={goApp}
-              className="rounded-[10px] border-2 border-forest px-4 py-2.5 text-[14px] font-bold text-forest transition hover:bg-forest hover:text-white"
-            >
-              Vào học
-            </button>
+            <div className="flex items-center gap-2">
+              <AuthorIconLink />
+              <span className="hidden sm:block">
+                <DonateLink />
+              </span>
+              <button
+                onClick={goApp}
+                className="rounded-[10px] border-2 border-forest px-4 py-2.5 text-[14px] font-bold text-forest transition hover:bg-forest hover:text-white"
+              >
+                Vào học
+              </button>
+            </div>
           </header>
           <Landing
             onStart={goApp}
             onOpenLesson={openLesson}
+            onOpenCheckpoint={openCheckpoint}
             progress={progress}
           />
           <footer className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
             <BrandMark size={30} onHome={goLanding} />
             <p className="text-[13px] text-charcoal">
-              PolskiMon — học tiếng Ba Lan cho người Việt · Lộ trình A0 → A1 · 45 từ
-              trong 3 bài đầu
+              PolskiMon — học tiếng Ba Lan cho người Việt · Lộ trình A0 → A1 · 128 từ
+              trong 8 bài · 3 bài tổng kết
             </p>
           </footer>
         </div>
@@ -151,15 +190,17 @@ export default function Home() {
             onSection={(s) => {
               setSection(s);
               setActiveLesson(null);
+              setActiveCheckpoint(null);
             }}
             onHome={goLanding}
             progress={progress}
           />
           <main className="mx-auto max-w-app px-4 pb-24 pt-6 sm:px-6 md:pb-12 md:pl-[17rem] md:pr-6">
-            {section === "dashboard" && !lesson && (
+            {section === "dashboard" && !lesson && !checkpoint && (
               <Dashboard
                 progress={progress}
                 onOpenLesson={openLesson}
+                onOpenCheckpoint={openCheckpoint}
                 onReview={() => {
                   setSection("review");
                   setReviewIdx(0);
@@ -177,6 +218,14 @@ export default function Home() {
                 onQuizDone={quizDone}
               />
             )}
+            {section === "dashboard" && checkpoint && (
+              <CheckpointView
+                checkpoint={checkpoint}
+                progress={progress}
+                onBack={() => setActiveCheckpoint(null)}
+                onDone={quizDone}
+              />
+            )}
             {section === "pronunciation" && <Pronunciation />}
             {section === "review" && (
               <div className="fade-up mx-auto max-w-xl">
@@ -192,7 +241,7 @@ export default function Home() {
                   <div className="mt-6 rounded-[10px] border border-line bg-white p-8 text-center">
                     <p className="font-polish text-3xl">Bạn thuộc hết rồi!</p>
                     <p className="mt-2 text-charcoal">
-                      Tuyệt vời — 45/45 từ đã thuộc. Học thêm bài mới hoặc làm lại quiz để
+                      Tuyệt vời — {TOTAL_WORDS}/{TOTAL_WORDS} từ đã thuộc. Học thêm bài mới hoặc làm lại quiz để
                       giữ chuỗi ngày học nhé.
                     </p>
                     <button
@@ -266,6 +315,7 @@ export default function Home() {
             onSection={(s) => {
               setSection(s);
               setActiveLesson(null);
+              setActiveCheckpoint(null);
             }}
             onHome={goLanding}
           />

@@ -10,7 +10,8 @@ import {
 import type { Progress } from "@/lib/progress";
 import { levelFor, xpIntoLevel } from "@/lib/progress";
 import { BrandMark } from "./BrandMark";
-import { LESSONS } from "@/lib/data";
+import { TOTAL_WORDS, PATH, pathEntryId, pathTitle } from "@/lib/data";
+import { AuthorIconLink, DonateLink } from "./HeaderLinks";
 
 export type Section = "dashboard" | "pronunciation" | "review";
 
@@ -32,7 +33,7 @@ export function Sidebar({
       id: "review",
       label: "Ôn thẻ",
       icon: <Layers size={18} />,
-      badge: String(45 - Object.keys(progress.learned).length),
+      badge: String(TOTAL_WORDS - Object.keys(progress.learned).length),
     },
     { id: "pronunciation", label: "Phát âm", icon: <Volume2 size={18} /> },
   ];
@@ -40,6 +41,10 @@ export function Sidebar({
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-white md:flex">
       <div className="px-5 pb-4 pt-6">
         <BrandMark size={42} onHome={onHome} />
+        <div className="mt-4 flex items-center gap-2">
+          <AuthorIconLink />
+          <DonateLink className="flex-1" />
+        </div>
       </div>
       <nav className="flex-1 space-y-1 px-3" aria-label="Điều hướng chính">
         {items.map((it) => (
@@ -64,19 +69,20 @@ export function Sidebar({
         ))}
         <div className="px-3 pt-6">
           <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-charcoal">
-            Lộ trình · 3 bài
+            Lộ trình · 8 bài + 3 tổng kết
           </p>
-          {LESSONS.map((l) => {
-            const done = progress.completed.includes(l.id);
+          {PATH.map((entry) => {
+            const id = pathEntryId(entry);
+            const done = progress.completed.includes(id);
             return (
-              <div key={l.id} className="flex items-center gap-2 py-1.5 text-[14px]">
+              <div key={String(id)} className="flex items-center gap-2 py-1.5 text-[14px]">
                 {done ? (
-                  <Star size={15} className="text-polred" />
+                  <Star size={15} className="shrink-0 text-polred" />
                 ) : (
-                  <Lock size={14} className="text-charcoal/60" />
+                  <Lock size={14} className="shrink-0 text-charcoal/60" />
                 )}
-                <span className={done ? "text-ink" : "text-charcoal"}>
-                  Bài {l.id} · {l.title}
+                <span className={`truncate ${done ? "text-ink" : "text-charcoal"}`}>
+                  {pathTitle(entry)}
                 </span>
               </div>
             );
@@ -96,8 +102,8 @@ export function Sidebar({
         </div>
         <p className="mt-2 flex items-center gap-1 text-[12px] text-charcoal">
           <Flame size={13} className="text-polred" />
-          Chuỗi {progress.streak} ngày · {Object.keys(progress.learned).length}/45 từ đã
-          thuộc
+          Chuỗi {progress.streak} ngày · {Object.keys(progress.learned).length}/
+          {TOTAL_WORDS} từ đã thuộc
         </p>
       </div>
     </aside>
