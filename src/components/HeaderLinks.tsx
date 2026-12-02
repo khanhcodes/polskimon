@@ -1,8 +1,8 @@
 // PolskiMon — link tác giả + Donate me trong header.
-// Tác giả: CHỈ icon người, KHÔNG chữ (quyết định của user 2026-12-02) —
-// chỉ có aria-label / title cho accessibility.
+// Tác giả: chữ "made by K" (không dùng icon người nữa — user nói icon người
+// dễ bị hiểu nhầm là nút tài khoản). Link tới portfolio khanhcodes.github.io.
 // Donate: PayPal donations URL với business email kaitngkhanh@gmail.com (không dùng paypal.me).
-import { Heart, User } from "lucide-react";
+import { Heart } from "lucide-react";
 
 export const AUTHOR_URL = "https://khanhcodes.github.io/";
 export const DONATE_URL =
@@ -14,11 +14,11 @@ export function AuthorIconLink() {
       href={AUTHOR_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Tác giả — Kaitlyn Nguyen"
-      title="Tác giả — Kaitlyn Nguyen"
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border-2 border-forest text-forest transition hover:bg-forest hover:text-white"
+      aria-label="Made by K — trang portfolio của Kaitlyn Nguyen"
+      title="Made by K — trang portfolio của Kaitlyn Nguyen"
+      className="flex h-11 shrink-0 items-center justify-center rounded-[10px] border-2 border-forest px-3 text-[13px] font-bold text-forest transition hover:bg-forest hover:text-white"
     >
-      <User size={19} />
+      made by K
     </a>
   );
 }
