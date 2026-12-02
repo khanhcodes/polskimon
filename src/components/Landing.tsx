@@ -131,9 +131,10 @@ export default function Landing({
             Học tiếng Ba Lan từ con số 0 — cho người Việt
           </h1>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-charcoal">
-            PolskiMon — không cần biết trước một chữ nào. Học qua tiếng Việt: mỗi
-            từ có nghĩa, cách đọc gần đúng, câu ví dụ và nút nghe phát âm. Ngày đầu
-            tiên bạn đã chào hỏi và giới thiệu được bản thân.
+            PolskiMon - Ứng dụng học tiếng Ba Lan dành cho người mới bắt đầu,
+            giúp bạn làm quen phát âm, xây vốn từ và tự tin giao tiếp qua các
+            tình huống đời sống thực tế—học mọi lúc, mọi nơi theo nhịp độ của
+            riêng bạn.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button
