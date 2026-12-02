@@ -28,6 +28,12 @@ Learn Polish from zero, in Vietnamese. A free web app for Vietnamese beginners: 
 - No backend yet — progress lives in localStorage
 - Deployed on Vercel
 
+## How it's built
+
+**Frontend** — Next.js 14 (App Router) + React + TypeScript + Tailwind CSS. All screens are React components in `src/components/`; lesson content lives in `src/lib/data.ts`; the unlock path and XP rules in `src/lib/progress.ts`.
+
+**Backend** — none yet. No API routes, no database. Progress (XP, streaks, known words, quiz scores) is stored in the browser's localStorage, so it stays on one device. The next step is a real backend — accounts + a database (Postgres/Prisma) — so progress syncs everywhere.
+
 ## Run locally
 
 ```bash
