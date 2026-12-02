@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Màu là biến CSS (globals.css) — dark mode theo prefers-color-scheme
+        // Màu là biến CSS (globals.css) — chỉ theme sáng, dark mode đã tắt.
         // đổi giá trị biến là đổi cả app, kể cả các class bg-*/text-*/border-*.
         paper: "var(--paper)",
         card: "var(--card)",
