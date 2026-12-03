@@ -41,6 +41,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://polskimon.vercel.app"),
   alternates: { canonical: "https://polskimon.vercel.app/" },
   robots: { index: true, follow: true },
+  icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
   openGraph: {
     title: "PolskiMon — App học tiếng Ba Lan cho người Việt, từ con số 0",
     description:
