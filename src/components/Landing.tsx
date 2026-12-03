@@ -457,24 +457,31 @@ export default function Landing({
       </section>
 
       {/* GROUP FACEBOOK — học cùng nhau trong group */}
-      <section className="mt-12 rounded-[10px] border border-line bg-card p-6 sm:p-8">
-        <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
-          Cộng đồng
-        </p>
-        <h2 className="mt-2 text-2xl">Học cùng nhau trong group</h2>
-        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-charcoal">
-          Vào group Facebook của PolskiMon để hỏi đáp, chia sẻ kinh nghiệm và cùng
-          nhau học tiếng Ba Lan mỗi ngày.
-        </p>
-        <a
-          href={GROUP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Tham gia group Facebook PolskiMon"
-          className="mt-4 inline-flex items-center gap-2 rounded-[10px] bg-polred px-5 py-3 font-bold text-white transition hover:bg-[#b03d32]"
-        >
-          <Users size={17} /> Tham gia group
-        </a>
+      <section className="mt-12 border-t border-line pt-8">
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <div className="flex items-start gap-4">
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[10px] bg-[#e3e9e1]">
+              <Users size={26} className="text-forest" />
+            </span>
+            <div>
+              <h2 className="text-2xl">Học cùng nhau trong group</h2>
+              <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-charcoal">
+                Vào group Facebook của cộng đồng PolskiMon để trao đổi bài học, hỏi
+                đáp ngữ pháp, chia sẻ mẹo học và tìm bạn cùng luyện tiếng Ba Lan mỗi
+                ngày.
+              </p>
+            </div>
+          </div>
+          <a
+            href={GROUP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Tham gia group Facebook PolskiMon"
+            className="inline-flex shrink-0 items-center gap-2 rounded-[10px] border border-forest bg-transparent px-5 py-3 font-bold text-forest transition hover:bg-[#e3e9e1]"
+          >
+            Tham gia group <ArrowRight size={17} />
+          </a>
+        </div>
       </section>
 
       {/* TÍNH NĂNG — không thẻ, không icon, viền trên butter */}
@@ -515,21 +522,23 @@ export default function Landing({
         </div>
       </section>
 
-      {/* CTA CUỐI — dải forest, chữ trái + nút phải */}
-      <section className="mt-12 flex flex-col items-start justify-between gap-6 rounded-[10px] bg-forest px-6 py-10 text-white sm:flex-row sm:items-center sm:px-10">
-        <div>
-          <h2 className="text-3xl text-white">Vào học thôi</h2>
-          <p className="mt-2 text-white/85">
-            Bài 1 đang chờ: {LESSONS[0].title.toLowerCase()} — {LESSONS[0].words.length}{" "}
-            từ đầu tiên, học xong dùng được ngay.
-          </p>
+      {/* CTA CUỐI — dải forest full-bleed, chữ trái + nút phải */}
+      <section className="relative left-1/2 mt-12 w-screen -translate-x-1/2 bg-forest text-white">
+        <div className="mx-auto flex max-w-app flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6">
+          <div>
+            <h2 className="text-3xl text-white">Vào học thôi</h2>
+            <p className="mt-2 text-white/85">
+              Bài 1 đang chờ: {LESSONS[0].title.toLowerCase()} — {LESSONS[0].words.length}{" "}
+              từ đầu tiên, học xong dùng được ngay.
+            </p>
+          </div>
+          <button
+            onClick={onStart}
+            className="inline-flex shrink-0 items-center gap-2 rounded-[10px] bg-polred px-6 py-3 font-bold text-white transition hover:bg-[#b03d32]"
+          >
+            Bắt đầu học <ArrowRight size={17} />
+          </button>
         </div>
-        <button
-          onClick={onStart}
-          className="shrink-0 rounded-[10px] bg-white px-6 py-3 font-bold text-forest transition hover:opacity-90"
-        >
-          Bắt đầu học
-        </button>
       </section>
     </div>
   );
