@@ -456,6 +456,54 @@ export default function Landing({
         </div>
       </section>
 
+      {/* TÍNH NĂNG — không thẻ, không icon, viền trên butter */}
+      <section className="mt-12">
+        <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
+          Vì sao học ở đây dễ vào?
+        </p>
+        <h2 className="font-display mt-2 max-w-2xl text-3xl leading-tight sm:text-4xl">
+          Giải thích bằng tiếng Việt, luyện đúng kiểu người Việt cần
+        </h2>
+        <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {FEATURES.map((f) => (
+            <div key={f.t} className="border-t-2 border-butter pt-4">
+              <h3 className="font-display text-xl">{f.t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-charcoal sm:text-base">{f.d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ — 2 cột lg+, trái tiêu đề, phải danh sách <details> có divider */}
+      <section className="relative left-1/2 mt-12 w-screen -translate-x-1/2 border-t border-line bg-card">
+        <div className="mx-auto w-full max-w-app px-4 py-14 sm:px-6">
+          <div className="grid gap-10 lg:grid-cols-[320px_minmax(0,1fr)]">
+            <div>
+              <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
+                Hỏi đáp
+              </p>
+              <h2 className="font-display mt-2 text-3xl leading-tight sm:text-4xl">
+                Câu hỏi thường gặp
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-charcoal sm:text-base">
+                Mấy điều người mới hay hỏi trước khi bắt đầu. Còn thắc mắc thì cứ vào học
+                thử bài 1 — miễn phí, không cần đăng ký.
+              </p>
+            </div>
+            <div className="divide-y divide-line border-y border-line">
+              {FAQS.map((f) => (
+                <details key={f.q} className="group py-1">
+                  <summary className="cursor-pointer list-none py-3 text-base font-semibold marker:hidden [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                  </summary>
+                  <p className="pb-4 text-sm leading-relaxed text-charcoal sm:text-base">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* GROUP FACEBOOK — học cùng nhau trong group */}
       <section className="mt-12 border-t border-line pt-8">
         <div className="flex flex-wrap items-center justify-between gap-6">
@@ -481,44 +529,6 @@ export default function Landing({
           >
             Tham gia group <ArrowRight size={17} />
           </a>
-        </div>
-      </section>
-
-      {/* TÍNH NĂNG — không thẻ, không icon, viền trên butter */}
-      <section className="mt-12">
-        <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
-          Vì sao học ở đây dễ vào?
-        </p>
-        <h2 className="mt-2 text-2xl">
-          Giải thích bằng tiếng Việt, luyện đúng kiểu người Việt cần
-        </h2>
-        <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES.map((f) => (
-            <div key={f.t} className="border-t-2 border-butter pt-4">
-              <p className="text-[16px] font-bold">{f.t}</p>
-              <p className="mt-1 text-[14px] leading-relaxed text-charcoal">{f.d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ — 2 cột, <details> */}
-      <section className="mt-12">
-        <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
-          Hỏi đáp
-        </p>
-        <h2 className="mt-2 text-2xl">Câu hỏi thường gặp</h2>
-        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-charcoal">
-          Mấy điều người mới hay hỏi trước khi bắt đầu. Còn thắc mắc thì cứ vào học
-          thử bài 1 — miễn phí, không cần đăng ký.
-        </p>
-        <div className="mt-5 grid gap-x-8 gap-y-4 md:grid-cols-2">
-          {FAQS.map((f) => (
-            <details key={f.q} className="rounded-[10px] border border-line bg-card px-5 py-4">
-              <summary className="cursor-pointer text-[15px] font-bold">{f.q}</summary>
-              <p className="mt-2 text-[15px] leading-relaxed text-charcoal">{f.a}</p>
-            </details>
-          ))}
         </div>
       </section>
 
