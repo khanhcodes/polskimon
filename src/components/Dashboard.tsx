@@ -67,18 +67,20 @@ export default function Dashboard({
   const nextCheckpoint =
     nextEntry?.kind === "checkpoint" ? checkpointById(nextEntry.id) : undefined;
 
-  // Gợi ý — 5 biến thể nguyên văn artifact.
+  // Gợi ý — 5 biến thể nguyên văn artifact, đúng thứ tự ưu tiên của artifact:
+  // (a) ≥10 thẻ đến hạn, (b) chưa qua bài nào, (c) mục tiếp theo là bài học,
+  // (d) mục tiếp theo là bài tổng kết, (e) đã hoàn thành toàn bộ lộ trình.
   const insight = useMemo(() => {
-    if (progress.completed.length === 0)
-      return "Bài đầu tiên đang chờ bạn: chào hỏi và giới thiệu bản thân bằng tiếng Ba Lan chỉ trong vài phút.";
-    if (allDone)
-      return "Bạn đã hoàn thành toàn bộ lộ trình hiện có. Ôn thẻ mỗi ngày để giữ vốn từ thật bền.";
     if (dueCount >= 10)
       return `Bạn có ${dueCount} thẻ đang chờ ôn. Ôn 10 phút bây giờ sẽ giúp nhớ lâu hơn nhiều so với học từ mới.`;
-    if (nextCheckpoint)
-      return `Đã đến ${nextCheckpoint.title.toLowerCase()} — phần đặt câu và thử thách khó hơn một chút, để chốt lại chặng vừa học.`;
+    if (progress.completed.length === 0)
+      return "Bài đầu tiên đang chờ bạn: chào hỏi và giới thiệu bản thân bằng tiếng Ba Lan chỉ trong vài phút.";
     if (nextLesson)
       return `Bạn đã qua ${passedLessons}/8 bài. Bài tiếp theo — “${nextLesson.title}” — nối tiếp đúng những gì bạn vừa học.`;
+    if (nextCheckpoint)
+      return `Đã đến ${nextCheckpoint.title.toLowerCase()} — phần đặt câu và thử thách khó hơn một chút, để chốt lại chặng vừa học.`;
+    if (allDone)
+      return "Bạn đã hoàn thành toàn bộ lộ trình hiện có. Ôn thẻ mỗi ngày để giữ vốn từ thật bền.";
     return "";
   }, [progress.completed.length, allDone, dueCount, nextCheckpoint, nextLesson, passedLessons]);
 

@@ -136,7 +136,6 @@ export default function LessonVisual({ kind }: { kind: VisualKind }) {
 
       {kind === "floorplan" && (
         <div>
-          <h3 className="mt-2 text-xl">Sơ đồ căn hộ</h3>
           <svg
             viewBox="0 0 300 190"
             className="mt-4 w-full"
