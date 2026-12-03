@@ -105,9 +105,9 @@ export function MobileTopBar({
 }) {
   const level = levelFor(progress.xp);
   return (
-    <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-card/95 px-4 py-3 backdrop-blur lg:hidden">
+    <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-card/95 px-3 py-3 backdrop-blur lg:hidden">
       <BrandMark size={34} wordmarkSize={20} onHome={onHome} />
-      <div className="flex items-center gap-3 text-sm font-semibold">
+      <div className="flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold">
         <a
           href="https://khanhcodes.github.io/"
           target="_blank"
@@ -122,7 +122,7 @@ export function MobileTopBar({
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Donate me — ủng hộ qua PayPal"
-          className="inline-flex items-center rounded-[10px] p-1 text-polred transition hover:text-[#b03d32]"
+          className="inline-flex items-center rounded-[10px] p-1 text-polred transition hover:text-[#b03d32] max-[399px]:hidden"
         >
           <Heart size={16} aria-hidden="true" />
         </a>
@@ -131,7 +131,7 @@ export function MobileTopBar({
           <Star size={14} className="text-polred" />
           {progress.xp} XP
         </span>
-        <span className="flex items-center gap-1 text-[13px] font-bold">
+        <span className="flex items-center gap-1 text-[13px] font-bold max-[399px]:hidden">
           <Flame size={14} className="text-polred" />
           {progress.streak}
         </span>

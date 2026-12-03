@@ -246,7 +246,7 @@ export default function Landing({
       <section className="mt-12 rounded-[10px] border border-line bg-card p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-2">
           {/* Mini quiz */}
-          <div>
+          <div className="min-w-0">
             <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
               Thử ngay, không cần đăng ký
             </p>
@@ -280,7 +280,7 @@ export default function Landing({
                   Câu {miniIdx + 1} / 3 · Đúng: {miniScore}
                 </p>
                 <div className="mt-2 flex items-start gap-3">
-                  <p className="font-polish flex-1 text-3xl leading-snug">{q.prompt}</p>
+                  <p className="font-polish min-w-0 flex-1 text-3xl leading-snug">{q.prompt}</p>
                   <button
                     onClick={() => speak(q.prompt)}
                     className="mt-1 flex shrink-0 items-center gap-1 rounded-[10px] border border-line px-3 py-2 text-[13px] font-bold transition hover:border-polred hover:text-polred"
@@ -340,7 +340,7 @@ export default function Landing({
           </div>
 
           {/* Lộ trình — danh sách đánh số theo bài */}
-          <div>
+          <div className="min-w-0">
             <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
               Lộ trình
             </p>

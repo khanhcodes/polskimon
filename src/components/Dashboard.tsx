@@ -111,7 +111,7 @@ export default function Dashboard({
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_300px]">
-        <div>
+        <div className="min-w-0">
           {/* Tiếp tục học — không card */}
           <section>
             <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
@@ -195,7 +195,7 @@ export default function Dashboard({
           </section>
         </div>
 
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4">
           <div className="rounded-[10px] border border-line bg-card p-5">
             <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-wider text-charcoal">
               <Target size={15} className="text-polred" /> Mục tiêu cấp độ

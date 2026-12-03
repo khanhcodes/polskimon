@@ -32,7 +32,7 @@ export function MadeByKLanding() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={MADE_BY_K_ARIA}
-      className="inline-flex items-center rounded-[10px] px-2 py-2 text-sm font-medium text-charcoal transition hover:text-polred sm:px-3"
+      className="inline-flex shrink-0 items-center whitespace-nowrap rounded-[10px] px-2 py-2 text-sm font-medium text-charcoal transition hover:text-polred sm:px-3"
     >
       {MADE_BY_K}
     </a>
@@ -74,7 +74,7 @@ export function DonateLinkLanding() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Donate me — ủng hộ qua PayPal"
-      className="inline-flex items-center gap-1.5 rounded-[10px] px-2 py-2 text-sm font-medium text-polred transition hover:text-[#b03d32] sm:px-3"
+      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-2 py-2 text-sm font-medium text-polred transition hover:text-[#b03d32] sm:px-3"
     >
       <Heart size={16} aria-hidden="true" />
       <span className="hidden sm:inline">Donate me</span>
@@ -118,7 +118,7 @@ export function GroupLinkLanding() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={GROUP_ARIA}
-      className="inline-flex items-center gap-1.5 rounded-[10px] px-2 py-2 text-sm font-medium text-charcoal transition hover:text-polred sm:px-3"
+      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[10px] px-2 py-2 text-sm font-medium text-charcoal transition hover:text-polred sm:px-3"
     >
       <Users size={16} aria-hidden="true" />
       Group Facebook

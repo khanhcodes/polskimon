@@ -164,15 +164,15 @@ export default function Home() {
     <div className="min-h-screen bg-paper text-ink">
       {view === "landing" ? (
         <div className="mx-auto max-w-app px-4 pb-16 sm:px-6">
-          <header className="flex items-center justify-between gap-3 py-5">
+          <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 py-5">
             <BrandMark size={46} wordmarkSize={28} onHome={goLanding} />
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
               <MadeByKLanding />
               <DonateLinkLanding />
               <GroupLinkLanding />
               <button
                 onClick={goApp}
-                className="rounded-[10px] border border-forest px-4 py-2.5 text-sm font-semibold text-forest transition hover:bg-[#eef2ec]"
+                className="shrink-0 whitespace-nowrap rounded-[10px] border border-forest px-4 py-2.5 text-sm font-semibold text-forest transition hover:bg-[#eef2ec]"
               >
                 Vào học
               </button>
