@@ -11,7 +11,7 @@ import type { Progress } from "@/lib/progress";
 import { levelFor, xpIntoLevel } from "@/lib/progress";
 import { BrandMark } from "./BrandMark";
 import { TOTAL_WORDS } from "@/lib/data";
-import { MadeByKSidebar, DonateLinkSidebar } from "./HeaderLinks";
+import { MadeByKSidebar, DonateLinkSidebar, GroupLinkMobile } from "./HeaderLinks";
 
 // Sidebar khớp artifact: w-60 (240px), hiện từ breakpoint lg.
 // Nav 4 tab: Tổng quan / Lộ trình học / Ôn thẻ / Phát âm.
@@ -126,6 +126,7 @@ export function MobileTopBar({
         >
           <Heart size={16} aria-hidden="true" />
         </a>
+        <GroupLinkMobile />
         <span className="flex items-center gap-1 text-[13px] font-bold">
           <Star size={14} className="text-polred" />
           {progress.xp} XP

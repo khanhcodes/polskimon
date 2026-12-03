@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Volume2, Check, X, Lock, Star } from "lucide-react";
+import { ArrowRight, Volume2, Check, X, Lock, Star, Users } from "lucide-react";
+import { GROUP_URL } from "@/components/HeaderLinks";
 import {
   LESSONS,
   TOTAL_WORDS,
@@ -453,6 +454,27 @@ export default function Landing({
             Học cùng Mon <ArrowRight size={17} />
           </button>
         </div>
+      </section>
+
+      {/* GROUP FACEBOOK — học cùng nhau trong group */}
+      <section className="mt-12 rounded-[10px] border border-line bg-card p-6 sm:p-8">
+        <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
+          Cộng đồng
+        </p>
+        <h2 className="mt-2 text-2xl">Học cùng nhau trong group</h2>
+        <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-charcoal">
+          Vào group Facebook của PolskiMon để hỏi đáp, chia sẻ kinh nghiệm và cùng
+          nhau học tiếng Ba Lan mỗi ngày.
+        </p>
+        <a
+          href={GROUP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Tham gia group Facebook PolskiMon"
+          className="mt-4 inline-flex items-center gap-2 rounded-[10px] bg-polred px-5 py-3 font-bold text-white transition hover:bg-[#b03d32]"
+        >
+          <Users size={17} /> Tham gia group
+        </a>
       </section>
 
       {/* TÍNH NĂNG — không thẻ, không icon, viền trên butter */}

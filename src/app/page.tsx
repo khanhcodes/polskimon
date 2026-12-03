@@ -11,7 +11,7 @@ import { PathList } from "@/components/PathList";
 import { LESSONS, TOTAL_WORDS, CHECKPOINTS, PATH, pathEntryId, checkpointById } from "@/lib/data";
 import CheckpointView from "@/components/CheckpointView";
 import { Flashcard } from "@/components/Flashcard";
-import { MadeByKLanding, DonateLinkLanding } from "@/components/HeaderLinks";
+import { MadeByKLanding, DonateLinkLanding, GroupLinkLanding } from "@/components/HeaderLinks";
 import {
   emptyProgress,
   loadProgress,
@@ -169,6 +169,7 @@ export default function Home() {
             <div className="flex items-center gap-1">
               <MadeByKLanding />
               <DonateLinkLanding />
+              <GroupLinkLanding />
               <button
                 onClick={goApp}
                 className="rounded-[10px] border border-forest px-4 py-2.5 text-sm font-semibold text-forest transition hover:bg-[#eef2ec]"
