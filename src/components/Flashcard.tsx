@@ -38,7 +38,7 @@ export function Flashcard({
           <div className="flip-face absolute inset-0 flex flex-col items-center justify-center rounded-[10px] border border-line bg-card p-6 text-center">
             <p className="font-polish text-5xl">{word.pl}</p>
             <p className="mt-3 font-mono text-[13px] text-charcoal">
-              Đọc: {word.pron}
+              IPA: {word.pron}
             </p>
             <button
               onClick={(e) => {

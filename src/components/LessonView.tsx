@@ -253,7 +253,7 @@ export default function LessonView({
                       <p className="font-polish text-[22px] leading-snug">{w.pl}</p>
                       <p className="mt-0.5 text-[15px] font-bold">{w.vi}</p>
                       <p className="mt-0.5 font-mono text-[13px] text-charcoal">
-                        Đọc: {w.pron}
+                        IPA: {w.pron}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">

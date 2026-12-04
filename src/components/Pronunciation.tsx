@@ -23,6 +23,7 @@ export default function Pronunciation() {
           >
             <div className="flex items-start justify-between">
               <span className="font-polish text-4xl text-polred">{s.char}</span>
+              <span className="font-mono text-[15px] font-bold text-polred">{s.ipa}</span>
               <button
                 onClick={() => speak(s.example)}
                 className="rounded-full border border-line p-2.5 transition hover:border-polred hover:text-polred"
@@ -33,7 +34,8 @@ export default function Pronunciation() {
             </div>
             <p className="mt-2 text-[14px] leading-relaxed text-charcoal">{s.tip}</p>
             <p className="mt-3 border-t border-line pt-3 text-[14px]">
-              <span className="font-polish font-bold">{s.example}</span>
+              <span className="font-polish font-bold">{s.example}</span>{" "}
+              <span className="font-mono text-[13px] text-charcoal">{s.exampleIpa}</span>
               <span className="text-charcoal"> — {s.exampleVi}</span>
             </p>
           </article>
@@ -41,8 +43,8 @@ export default function Pronunciation() {
       </div>
       <p className="mt-6 max-w-2xl text-[14px] leading-relaxed text-charcoal">
         Mẹo chung: trọng âm tiếng Ba Lan hầu như luôn rơi vào âm tiết áp chót. Phần
-        “Đọc” trong bài học chỉ là cách đọc gần đúng cho người Việt — hãy nghe audio
-        để bắt chước âm chuẩn.
+        “IPA” trong bài học là phiên âm chuẩn quốc tế (bảng chữ cái ngữ âm quốc tế)
+        — hãy nghe audio để bắt chước âm chuẩn.
       </p>
     </div>
   );

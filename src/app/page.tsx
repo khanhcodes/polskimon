@@ -11,7 +11,7 @@ import { PathList } from "@/components/PathList";
 import { LESSONS, TOTAL_WORDS, CHECKPOINTS, PATH, pathEntryId, checkpointById } from "@/lib/data";
 import CheckpointView from "@/components/CheckpointView";
 import { Flashcard } from "@/components/Flashcard";
-import { MadeByKLanding, DonateLinkLanding, GroupLinkLanding } from "@/components/HeaderLinks";
+import { DonateLinkLanding, GroupLinkLanding } from "@/components/HeaderLinks";
 import {
   emptyProgress,
   loadProgress,
@@ -167,7 +167,6 @@ export default function Home() {
           <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 py-5">
             <BrandMark size={46} wordmarkSize={28} onHome={goLanding} />
             <div className="flex shrink-0 items-center gap-1">
-              <MadeByKLanding />
               <DonateLinkLanding />
               <GroupLinkLanding />
               <button
@@ -216,7 +215,7 @@ export default function Home() {
                   Học tiếng Ba Lan, bắt đầu từ con số 0.
                 </h1>
                 <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-charcoal">
-                  Mỗi bài có từ vựng kèm cách đọc, audio phát âm, thẻ ghi nhớ ôn ngắt
+                  Mỗi bài có từ vựng kèm phiên âm IPA, audio phát âm, thẻ ghi nhớ ôn ngắt
                   quãng và bài kiểm tra đạt 60% để mở mục tiếp theo. Sau mỗi 3 bài là
                   một bài tổng kết đặt câu &amp; thử thách khó hơn.
                 </p>

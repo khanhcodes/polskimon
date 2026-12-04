@@ -11,11 +11,11 @@ import type { Progress } from "@/lib/progress";
 import { levelFor, xpIntoLevel } from "@/lib/progress";
 import { BrandMark } from "./BrandMark";
 import { TOTAL_WORDS } from "@/lib/data";
-import { MadeByKSidebar, DonateLinkSidebar, GroupLinkMobile } from "./HeaderLinks";
+import { DonateLinkSidebar, GroupLinkMobile } from "./HeaderLinks";
 
 // Sidebar khớp artifact: w-60 (240px), hiện từ breakpoint lg.
 // Nav 4 tab: Tổng quan / Lộ trình học / Ôn thẻ / Phát âm.
-// Made by K + Donate me ở CUỐI sidebar (trên footer Cấp/XP).
+// Donate me ở CUỐI sidebar (trên footer Cấp/XP). (Made by K đã gỡ tạm thời 2026-12-04.)
 // Footer chỉ có Cấp/XP + chuỗi ngày — không có "x/128 từ đã thuộc".
 // Không có danh sách lộ trình trong sidebar (đã bỏ — bản cũ hiện ổ khóa
 // cả với bài đã mở).
@@ -73,7 +73,6 @@ export function Sidebar({
         ))}
       </nav>
       <div className="px-3 pb-2">
-        <MadeByKSidebar />
         <DonateLinkSidebar />
       </div>
       <div className="border-t border-line p-4">
@@ -108,15 +107,6 @@ export function MobileTopBar({
     <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-card/95 px-3 py-3 backdrop-blur lg:hidden">
       <BrandMark size={34} wordmarkSize={20} onHome={onHome} />
       <div className="flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold">
-        <a
-          href="https://khanhcodes.github.io/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Made by K — trang portfolio của Kaitlyn Nguyen"
-          className="inline-flex items-center rounded-[10px] p-1 text-charcoal transition hover:text-polred"
-        >
-          Made by K
-        </a>
         <a
           href="https://www.paypal.com/donate/?business=kaitngkhanh@gmail.com"
           target="_blank"

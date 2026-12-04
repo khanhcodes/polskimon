@@ -1,10 +1,5 @@
-// PolskiMon — link tác giả "Made by K" + Donate me + Group Facebook, khớp artifact 1-1.
-// Artifact: "Made by K" (M hoa, K hoa) là link text trơn — KHÔNG border,
-// KHÔNG background, KHÔNG icon; font Be Vietnam Pro 14px, màu dim #525650,
-// hover đỏ accent #c8463b.
-// - Landing header: text-sm font-medium, px-2 py-2 (sm:px-3).
-// - Sidebar: hàng full-width ở CUỐI sidebar, px-3 py-2.5, hover nền paper.
-// - Mobile top bar: text-sm font-semibold (kế thừa), p-1.
+// PolskiMon — Donate me + Group Facebook, khớp artifact 1-1.
+// (Link tác giả "Made by K" đã gỡ tạm thời 2026-12-04 theo yêu cầu của Khanh.)
 // Donate: https://www.paypal.com/donate/?business=kaitngkhanh@gmail.com
 // (không dùng cgi-bin/webscr). Landing: tim + chữ accent, ẩn chữ dưới sm.
 // Sidebar: hàng full-width. Mobile: chỉ icon tim.
@@ -15,57 +10,11 @@
 
 import { Heart, Users } from "lucide-react";
 
-export const AUTHOR_URL = "https://khanhcodes.github.io/";
 export const DONATE_URL =
   "https://www.paypal.com/donate/?business=kaitngkhanh@gmail.com";
 export const GROUP_URL = "https://www.facebook.com/groups/4532967066966690";
 
 const GROUP_ARIA = "Group Facebook — cộng đồng học tiếng Ba Lan";
-
-const MADE_BY_K = "Made by K";
-const MADE_BY_K_ARIA = "Made by K — trang portfolio của Kaitlyn Nguyen";
-
-export function MadeByKLanding() {
-  return (
-    <a
-      href={AUTHOR_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={MADE_BY_K_ARIA}
-      className="inline-flex shrink-0 items-center whitespace-nowrap rounded-[10px] px-2 py-2 text-sm font-medium text-charcoal transition hover:text-polred sm:px-3"
-    >
-      {MADE_BY_K}
-    </a>
-  );
-}
-
-export function MadeByKSidebar() {
-  return (
-    <a
-      href={AUTHOR_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={MADE_BY_K_ARIA}
-      className="mb-1 flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium text-charcoal transition hover:bg-paper hover:text-ink"
-    >
-      {MADE_BY_K}
-    </a>
-  );
-}
-
-export function MadeByKMobile() {
-  return (
-    <a
-      href={AUTHOR_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={MADE_BY_K_ARIA}
-      className="inline-flex items-center rounded-[10px] p-1 text-charcoal transition hover:text-polred"
-    >
-      {MADE_BY_K}
-    </a>
-  );
-}
 
 export function DonateLinkLanding() {
   return (
@@ -141,5 +90,4 @@ export function GroupLinkMobile() {
 }
 
 // Tên cũ giữ lại để không vỡ import — trỏ về bản landing.
-export const AuthorIconLink = MadeByKLanding;
 export const DonateLink = DonateLinkLanding;

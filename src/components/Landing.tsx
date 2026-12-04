@@ -50,8 +50,8 @@ const FEATURES = [
     d: "Mọi từ và câu ví dụ đều có nút nghe giọng Ba Lan (pl-PL). Nghe xong đọc theo, khỏi đoán cách đọc từ mặt chữ lạ như ł, ą, szcz.",
   },
   {
-    t: "Cách đọc gần đúng cho người Việt",
-    d: "Dưới mỗi từ có phần “Đọc” viết kiểu Việt — ví dụ Dziękuję đọc “điên-cu-dê” — để bạn mở miệng nói được ngay từ lần đầu.",
+    t: "Phiên âm IPA chuẩn quốc tế",
+    d: "Dưới mỗi từ có phiên âm IPA — ví dụ Dziękuję [dʑɛŋˈkujɛ] — để bạn mở miệng nói được ngay từ lần đầu, đúng chuẩn chứ không đoán mò.",
   },
   {
     t: "Ôn thẻ chỉ 2 nút: Đã thuộc / Chưa thuộc",
@@ -216,8 +216,7 @@ export default function Landing({
               <Volume2 size={15} /> Nghe phát âm
             </button>
             <p className="mt-3 text-[14px] leading-relaxed text-charcoal">
-              Nghĩa: Xin chào (lịch sự, ban ngày) · Đọc: điên đo-bry — “ń” đọc như
-              “nh” trong “nhà”.
+              Nghĩa: Xin chào (lịch sự, ban ngày) · IPA: [dʑɛɲ ˈdɔbrɨ].
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {TRY_WORDS.map((w) => (
