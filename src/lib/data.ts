@@ -561,22 +561,22 @@ export function pathSubtitle(entry: PathEntry): string {
 export const TOTAL_WORDS = LESSONS.reduce((n, l) => n + l.words.length, 0); // 128
 
 export const SOUNDS: Sound[] = [
-  { char: "ą", ipa: "[ɔ̃]", tip: "Nguyên âm mũi: đọc như [ɔ] nhưng cho hơi thoát qua mũi. Trước phụ âm tắc thì đồng hoá theo vị trí: ząb [zɔmp], ręka [ˈrɛŋka].", example: "mąż", exampleIpa: "[mɔ̃w̃ʂ]", exampleVi: "chồng" },
+  { char: "ą", ipa: "[ɔ̃]", tip: "Nguyên âm mũi: đọc như [ɔ] nhưng cho hơi thoát qua mũi. Trước phụ âm tắc thì đồng hoá theo vị trí: ząb [ˈzɔmp], ręka [ˈrɛŋka].", example: "mąż", exampleIpa: "[ˈmɔw̃ʂ]", exampleVi: "chồng" },
   { char: "ę", ipa: "[ɛ̃]", tip: "Nguyên âm mũi: đọc như [ɛ] nhưng cho hơi thoát qua mũi. Cuối từ thường đọc gần như [ɛ]: wstaję [ˈfstajɛ], śpię [ɕpjɛ].", example: "imię", exampleIpa: "[ˈimjɛ]", exampleVi: "tên" },
   { char: "ł", ipa: "[w]", tip: "Không phải [l]: đọc như [w] — âm môi tròn lướt nhanh, nối liền với nguyên âm trước nó.", example: "miło", exampleIpa: "[ˈmiwɔ]", exampleVi: "vui, dễ chịu" },
-  { char: "ó", ipa: "[u]", tip: "Đọc đúng như [u].", example: "mój", exampleIpa: "[muj]", exampleVi: "của tôi" },
-  { char: "ś", ipa: "[ɕ]", tip: "Âm xì mềm: đầu lưỡi gần vòm miệng trước, hơi thoát hẹp và nhẹ, cao hơn [ʂ].", example: "miś", exampleIpa: "[mʲiɕ]", exampleVi: "gấu bông" },
-  { char: "ć", ipa: "[t͡ɕ]", tip: "Âm tắc-xát mềm: lưỡi chạm vòm miệng trước rồi bật hơi xì nhẹ, nhẹ hơn [t͡ʂ].", example: "pięć", exampleIpa: "[pjɛɲt͡ɕ]", exampleVi: "số năm" },
-  { char: "ź", ipa: "[ʑ]", tip: "Âm xì mềm có rung dây thanh: giống [ɕ] nhưng có tiếng rung.", example: "źle", exampleIpa: "[ʑlɛ]", exampleVi: "tệ, xấu" },
+  { char: "ó", ipa: "[u]", tip: "Đọc đúng như [u].", example: "mój", exampleIpa: "[ˈmuj]", exampleVi: "của tôi" },
+  { char: "ś", ipa: "[ɕ]", tip: "Âm xì mềm: đầu lưỡi gần vòm miệng trước, hơi thoát hẹp và nhẹ, cao hơn [ʂ].", example: "miś", exampleIpa: "[ˈmiɕ]", exampleVi: "gấu bông" },
+  { char: "ć", ipa: "[t͡ɕ]", tip: "Âm tắc-xát mềm: lưỡi chạm vòm miệng trước rồi bật hơi xì nhẹ, nhẹ hơn [t͡ʂ].", example: "pięć", exampleIpa: "[ˈpjɛɲt͡ɕ]", exampleVi: "số năm" },
+  { char: "ź", ipa: "[ʑ]", tip: "Âm xì mềm có rung dây thanh: giống [ɕ] nhưng có tiếng rung.", example: "źle", exampleIpa: "[ˈʑlɛ]", exampleVi: "tệ, xấu" },
   { char: "ż / rz", ipa: "[ʐ]", tip: "Âm xì rung mạnh: đầu lưỡi cong lên, dây thanh rung. Chữ rz đọc giống hệt ż.", example: "żona", exampleIpa: "[ˈʐɔna]", exampleVi: "vợ" },
-  { char: "ń", ipa: "[ɲ]", tip: "Âm mũi vòm miệng: lưỡi chạm vòm miệng trước, hơi thoát qua mũi.", example: "dzień", exampleIpa: "[d͡ʑɛɲ]", exampleVi: "ngày" },
+  { char: "ń", ipa: "[ɲ]", tip: "Âm mũi vòm miệng: lưỡi chạm vòm miệng trước, hơi thoát qua mũi.", example: "dzień", exampleIpa: "[ˈd͡ʑɛɲ]", exampleVi: "ngày" },
   { char: "sz", ipa: "[ʂ]", tip: "Âm xì nặng: lưỡi cong lên phía sau, âm trầm và mạnh hơn [ɕ].", example: "proszę", exampleIpa: "[ˈprɔʂɛ]", exampleVi: "xin mời" },
-  { char: "cz", ipa: "[t͡ʂ]", tip: "Âm tắc-xát nặng: lưỡi cong lên rồi bật hơi, mạnh hơn [t͡ɕ].", example: "cześć", exampleIpa: "[t͡ʂɛɕt͡ɕ]", exampleVi: "chào" },
+  { char: "cz", ipa: "[t͡ʂ]", tip: "Âm tắc-xát nặng: lưỡi cong lên rồi bật hơi, mạnh hơn [t͡ɕ].", example: "cześć", exampleIpa: "[ˈt͡ʂɛɕt͡ɕ]", exampleVi: "chào" },
   { char: "dż", ipa: "[d͡ʐ]", tip: "Âm tắc-xát nặng có rung dây thanh.", example: "dżem", exampleIpa: "[d͡ʐɛm]", exampleVi: "mứt" },
   { char: "dź / dzi", ipa: "[d͡ʑ]", tip: "Âm tắc-xát mềm có rung dây thanh, nhẹ và xì hơn [d͡ʐ].", example: "dziecko", exampleIpa: "[ˈd͡ʑɛt͡skɔ]", exampleVi: "trẻ em" },
   { char: "w", ipa: "[v]", tip: "Đọc như [v] trước nguyên âm hoặc phụ âm rung; cuối từ hoặc trước phụ âm không rung thì đọc như [f]: wczoraj [ˈft͡ʂɔraj], w prawo [ˈfpravɔ].", example: "Wietnam", exampleIpa: "[ˈvjɛtnam]", exampleVi: "Việt Nam" },
-  { char: "j", ipa: "[j]", tip: "Âm lướt vòm miệng, như chữ y đầu từ trong tiếng Anh “yes”.", example: "jak", exampleIpa: "[jak]", exampleVi: "như thế nào" },
-  { char: "c", ipa: "[t͡s]", tip: "Âm tắc-xát: tắc rồi xì, một âm duy nhất.", example: "córka", exampleIpa: "[ˈturka]", exampleVi: "con gái" },
+  { char: "j", ipa: "[j]", tip: "Âm lướt vòm miệng, như chữ y đầu từ trong tiếng Anh “yes”.", example: "jak", exampleIpa: "[ˈjak]", exampleVi: "như thế nào" },
+  { char: "c", ipa: "[t͡s]", tip: "Âm tắc-xát: tắc rồi xì, một âm duy nhất.", example: "córka", exampleIpa: "[ˈt͡surka]", exampleVi: "con gái" },
 ];
 
 
