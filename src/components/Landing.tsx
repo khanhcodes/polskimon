@@ -63,14 +63,10 @@ const FEATURES = [
   },
 ];
 
-// Mon — pills nguyên văn artifact (chấm màu + mô tả đầy đủ).
+// Mon — 2 pills (theo artifact): Tinh nghịch, Kiên trì.
 const MON_PILLS: { dot: string; text: string }[] = [
-  { dot: "bg-polred", text: "Đỏ — kiên trì" },
-  { dot: "bg-white ring-1 ring-line", text: "Trắng — tinh nghịch" },
-  {
-    dot: "bg-[linear-gradient(to_bottom,#ffffff_50%,#C8463B_50%)] ring-1 ring-line",
-    text: "Cờ Ba Lan — polski guy",
-  },
+  { dot: "bg-white ring-1 ring-line", text: "Tinh nghịch" },
+  { dot: "bg-polred", text: "Kiên trì" },
 ];
 
 export default function Landing({
@@ -128,8 +124,15 @@ export default function Landing({
           <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-polred">
             Dành cho người Việt · Từ A0 lên A1
           </p>
-          <h1 className="mt-3 text-4xl leading-[1.25] sm:text-5xl">
-            Học tiếng Ba Lan từ con số 0 — cho người Việt
+          <h1
+            className="mt-3 text-4xl leading-[1.25] sm:text-5xl"
+            style={{
+              fontFamily:
+                'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+              fontWeight: 700,
+            }}
+          >
+            Học tiếng Ba Lan từ con số 0 cho người Việt
           </h1>
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-charcoal">
             PolskiMon - Ứng dụng học tiếng Ba Lan dành cho người mới bắt đầu,
